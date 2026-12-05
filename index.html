@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGENT 0–1 | ปฏิบัติการสายลับความน่าจะเป็น ม.3</title>
+  <link rel="stylesheet" href="./css/theme.css">
+</head>
+<body>
+  <div class="container">
+    <header class="hero-header">
+      <div>
+        <span class="badge">Game-Based Learning • คณิตศาสตร์ ม.3 เทอม 2</span>
+        <h1 class="brand-title">AGENT 0–1: ปฏิบัติการสายลับความน่าจะเป็น</h1>
+        <p class="brand-subtitle">บอร์ดเกมการ์ดออนไลน์วางแผนชิงไหวพริบ คำนวณค่า P(E) และจับโกหกคู่แข่ง</p>
+      </div>
+      <div class="profile-pill" id="profile-summary">
+        <div>
+          <div style="font-weight:600;" id="prof-name">สายลับฝึกหัด</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);" id="prof-stats">0 XP • แม่นยำ 0%</div>
+        </div>
+        <span class="badge amber" id="prof-rank">Rookie Agent</span>
+      </div>
+    </header>
+
+    <main class="grid-3">
+      <!-- Card 1: Solo / Duel / Team vs Bot -->
+      <section class="panel">
+        <span class="badge emerald">เล่นได้ทันที</span>
+        <h2 style="margin:10px 0 6px;">ซ้อมปฏิบัติการกับบอท AI</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0;">
+          ฝึกคำนวณ n(S), n(E), P(E) และบลัฟกับบอทอัจฉริยะ 3 ระดับ รองรับทั้งโหมดเดี่ยว คู่ และทีม 2v2
+        </p>
+
+        <form id="form-bot-play">
+          <div class="form-group">
+            <label for="bot-player-name">ชื่อสายลับ (ชื่อเล่น)</label>
+            <input id="bot-player-name" class="input" required placeholder="เช่น ต้นกล้า" value="สายลับ 01">
+          </div>
+          <div class="form-group">
+            <label for="bot-mode">รูปแบบการเล่น</label>
+            <select id="bot-mode" class="select">
+              <option value="bot">เดี่ยว vs บอท 2 ตัว (Solo)</option>
+              <option value="duel">ดวลตัวต่อตัว 1v1 (Duel)</option>
+              <option value="team">ทีม 2v2 (มีคู่หู Scanner-AI)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bot-level">ระดับความฉลาดของบอท</label>
+            <select id="bot-level" class="select">
+              <option value="rookie">มือใหม่ (ฝึกคำนวณพื้นฐาน)</option>
+              <option value="analyst" selected>นักวิเคราะห์ (คำนวณ P(E) แม่นยำ)</option>
+              <option value="bluffer">จอมบลัฟ (เน้นวางกับดักชิงไหวพริบ)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">เริ่มปฏิบัติการทันที →</button>
+        </form>
+      </section>
+
+      <!-- Card 2: Join Online Room -->
+      <section class="panel">
+        <span class="badge">ออนไลน์ผ่าน Firebase</span>
+        <h2 style="margin:10px 0 6px;">เข้าร่วมห้องเรียนออนไลน์</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0;">
+          กรอกรหัสห้อง 6 หลักจากครูผู้สอนเพื่อแข่งขันกับเพื่อนต่างเครื่องแบบเรียลไทม์
+        </p>
+
+        <form id="form-join-room">
+          <div class="form-group">
+            <label for="join-room-code">รหัสห้อง 6 หลัก</label>
+            <input id="join-room-code" class="input" maxlength="8" required placeholder="เช่น AKP742" style="text-transform:uppercase;letter-spacing:2px;font-weight:600;">
+          </div>
+          <div class="form-group">
+            <label for="join-student-code">รหัสนักเรียน / เลขที่</label>
+            <input id="join-student-code" class="input" required placeholder="เช่น 69012">
+          </div>
+          <div class="form-group">
+            <label for="join-display-name">ชื่อเล่น</label>
+            <input id="join-display-name" class="input" required placeholder="เช่น น้ำใส">
+          </div>
+          <button type="submit" class="btn btn-amber" style="width:100%;">เข้าสู่ห้องปฏิบัติการ →</button>
+        </form>
+        <div id="online-status-note" style="font-size:0.82rem;color:var(--text-muted);margin-top:10px;"></div>
+      </section>
+
+      <!-- Card 3: Teacher Dashboard -->
+      <section class="panel" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="badge crimson">สำหรับครูผู้สอน</span>
+          <h2 style="margin:10px 0 6px;">แดชบอร์ดควบคุมห้องเรียน</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0;">
+            สร้างรหัสห้องพร้อม QR Code เลือกชุดภารกิจความน่าจะเป็น 24 ภารกิจ ติดตามความแม่นยำสดของทั้งห้อง และส่งออกคะแนนเป็นไฟล์ CSV
+          </p>
+          <ul style="color:var(--text-muted);font-size:0.88rem;padding-left:18px;line-height:1.6;">
+            <li>ครอบคลุมปริภูมิตัวอย่าง, ลูกเต๋าคู่, หยิบไม่ใส่คืน และเหตุการณ์ซ้อน</li>
+            <li>มิเตอร์ความแม่นยำสด + ปุ่มพักเกมอธิบายกลางคาบ</li>
+            <li>รองรับโหมดทดลองใช้งานทันทีแม้ยังไม่ได้ใส่ Firebase Key</li>
+          </ul>
+        </div>
+        <a href="./teacher.html" class="btn btn-outline" style="width:100%;margin-top:12px;">เปิดหน้าจอ Teacher Dashboard →</a>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { isFirebaseConfigured } from "./js/config/firebase-init.js";
+    import { loadLocalProfile, getRankForXp } from "./js/engine/gamification.js";
+    import { signInStudentAnonymous } from "./js/services/auth-service.js";
+    import { joinOnlineRoom } from "./js/services/rtdb-sync.js";
+
+    const profile = loadLocalProfile();
+    const rankInfo = getRankForXp(profile.xpTotal);
+    const acc = profile.stats.probAttempts > 0
+      ? Math.round((profile.stats.probCorrect / profile.stats.probAttempts) * 100)
+      : 0;
+
+    document.getElementById("prof-name").textContent = profile.displayName || "สายลับฝึกหัด";
+    document.getElementById("prof-stats").textContent = `${profile.xpTotal} XP • แม่นยำ ${acc}% • ${profile.badges.length} เหรียญ`;
+    document.getElementById("prof-rank").textContent = rankInfo.current.title;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("room")) {
+      document.getElementById("join-room-code").value = params.get("room").toUpperCase();
+    }
+
+    const noteEl = document.getElementById("online-status-note");
+    noteEl.textContent = isFirebaseConfigured()
+      ? "สถานะระบบออนไลน์: พร้อมเชื่อมต่อ Firebase Realtime Database"
+      : "สถานะระบบออนไลน์: ยังไม่ได้ตั้งค่า Firebase Config (เล่นโหมดซ้อมกับบอทได้ทันที)";
+
+    document.getElementById("form-bot-play").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById("bot-player-name").value.trim() || "สายลับ 01");
+      const mode = document.getElementById("bot-mode").value;
+      const botLevel = document.getElementById("bot-level").value;
+      window.location.href = `./play.html?mode=${mode}&botLevel=${botLevel}&name=${name}`;
+    });
+
+    document.getElementById("form-join-room").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const roomCode = document.getElementById("join-room-code").value.trim().toUpperCase();
+      const studentCode = document.getElementById("join-student-code").value.trim();
+      const displayName = document.getElementById("join-display-name").value.trim();
+
+      if (!isFirebaseConfigured()) {
+        const toast = document.getElementById("toast");
+        toast.textContent = "กรุณาใส่ Firebase Config ใน js/config/firebase-init.js ก่อนเข้าห้องออนไลน์ หรือทดลองเล่นกับบอทก่อนครับ";
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 4000);
+        return;
+      }
+
+      try {
+        const user = await signInStudentAnonymous(studentCode, displayName);
+        await joinOnlineRoom({ roomCode, uid: user.uid, studentCode, displayName });
+        window.location.href = `./play.html?mode=online&room=${encodeURIComponent(roomCode)}&name=${encodeURIComponent(displayName)}&code=${encodeURIComponent(studentCode)}`;
+      } catch (err) {
+        const toast = document.getElementById("toast");
+        toast.textContent = err.message;
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 4000);
+      }
+    });
+  </script>
+</body>
+</html>

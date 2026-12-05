@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | AGENT 0–1</title>
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/teacher.css">
+</head>
+<body>
+  <div class="container">
+    <header class="hero-header">
+      <div>
+        <span class="badge crimson">Teacher Dashboard</span>
+        <h1 class="brand-title">ศูนย์ควบคุมห้องเรียน AGENT 0–1</h1>
+        <p class="brand-subtitle" id="firebase-status">กำลังตรวจสอบสถานะการเชื่อมต่อ...</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="badge" id="teacher-user-badge">ยังไม่เข้าสู่ระบบ</span>
+        <a href="./index.html" class="btn btn-outline">← หน้าแรก</a>
+      </div>
+    </header>
+
+    <!-- Teacher Login Card -->
+    <section class="panel" id="teacher-auth-card" style="max-width:480px;margin:20px auto;">
+      <h2 style="margin-top:0;">เข้าสู่ระบบครูผู้สอน</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;">
+        เข้าสู่ระบบผ่าน Firebase Auth เพื่อเปิดห้องเรียนออนไลน์ หรือกดเข้าโหมดทดลองเพื่อดูแดชบอร์ดได้ทันที
+      </p>
+      <form id="form-teacher-login">
+        <div class="form-group">
+          <label for="teacher-email">อีเมลครูผู้สอน</label>
+          <input id="teacher-email" type="email" class="input" required placeholder="teacher@school.ac.th">
+        </div>
+        <div class="form-group">
+          <label for="teacher-password">รหัสผ่าน</label>
+          <input id="teacher-password" type="password" class="input" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">เข้าสู่ระบบด้วยอีเมล</button>
+      </form>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <button id="btn-google-login" class="btn btn-outline" style="width:100%;">เข้าสู่ระบบด้วย Google</button>
+        <button id="btn-demo-teacher" class="btn btn-amber" style="width:100%;">ทดลองใช้งานแดชบอร์ดทันที (Local Demo)</button>
+      </div>
+    </section>
+
+    <!-- Teacher Workspace -->
+    <main id="teacher-workspace" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div class="teacher-tabs">
+          <button class="tab-btn active" data-tab="launcher">1. สร้างและตั้งค่าห้อง</button>
+          <button class="tab-btn" data-tab="monitor">2. กระดานติดตามสด</button>
+          <button class="tab-btn" data-tab="analytics">3. วิเคราะห์ผลและส่งออก CSV</button>
+        </div>
+        <button id="btn-teacher-logout" class="btn btn-outline" style="padding:8px 14px;font-size:0.86rem;">ออกจากระบบ</button>
+      </div>
+
+      <!-- Tab 1: Room Launcher -->
+      <section id="tab-launcher" class="tab-panel panel">
+        <h2 style="margin-top:0;">สร้างห้องปฏิบัติการใหม่</h2>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="room-class-id">รหัสห้องเรียน (Class ID)</label>
+            <input id="room-class-id" class="input" value="m3_1_2569">
+          </div>
+          <div class="form-group">
+            <label for="room-mode">โหมดการแข่งขัน</label>
+            <select id="room-mode" class="select">
+              <option value="solo">เดี่ยว (Solo)</option>
+              <option value="duel">คู่ (1v1 Duel)</option>
+              <option value="team">ทีม (2v2 Rival)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="room-pack">ชุดภารกิจความน่าจะเป็น (24 ภารกิจ)</label>
+            <select id="room-pack" class="select">
+              <option value="mixed_all">ผสมครบทุกตัวชี้วัด (แนะนำ)</option>
+              <option value="tier1">ระดับ 1 ดาว (พื้นฐาน ปริภูมิตัวอย่าง)</option>
+              <option value="tier2">ระดับ 2 ดาว (ลูกเต๋าคู่ / หยิบพร้อมกัน)</option>
+              <option value="tier3">ระดับ 3 ดาว (เงื่อนไขซ้อน / ไม่ใส่คืน)</option>
+              <option value="two_dice">เน้นลูกเต๋า 2 ลูก</option>
+              <option value="without_replacement">เน้นการหยิบแบบไม่ใส่คืน</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="room-timer">เวลาเฟสคำนวณ P(E) (วินาที)</label>
+            <select id="room-timer" class="select">
+              <option value="30">30 วินาที (เร่งจังหวะ)</option>
+              <option value="45" selected>45 วินาที (มาตรฐาน)</option>
+              <option value="60">60 วินาที (เน้นวิเคราะห์ละเอียด)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+          <button id="btn-create-room" class="btn btn-primary">เปิดห้องเรียนและสร้าง QR Code</button>
+          <button id="btn-seed-firestore" class="btn btn-outline">อัปโหลด 24 ภารกิจขึ้น Firestore (Seed)</button>
+        </div>
+
+        <div id="room-banner" class="room-code-banner hidden">
+          <div>
+            <span class="badge emerald">ห้องพร้อมรับนักเรียน</span>
+            <div class="room-code-text" id="active-room-code">AKP000</div>
+            <div style="font-size:0.9rem;color:var(--text-muted);" id="active-room-meta"></div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">ลิงก์เข้าห้อง: <span id="room-join-url"></span></div>
+          </div>
+          <div class="qr-box">
+            <img id="room-qr-img" alt="QR Code เข้าห้องเรียน" width="140" height="140">
+            <span>สแกนเพื่อเข้าห้อง</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Live Monitor -->
+      <section id="tab-monitor" class="tab-panel panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2 style="margin:0;">กระดานติดตามสด (Live Monitor)</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-ctrl-start" class="btn btn-primary">เริ่มเกม</button>
+            <button id="btn-ctrl-pause" class="btn btn-amber">พักชั่วคราว</button>
+            <button id="btn-ctrl-next" class="btn btn-outline">ข้ามเฟส →</button>
+          </div>
+        </div>
+
+        <div class="panel" style="background:var(--bg-card);margin-top:14px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;">
+            <strong>มิเตอร์ความแม่นยำการคำนวณ P(E) ของทั้งห้อง</strong>
+            <strong id="live-acc-text" style="color:var(--accent-emerald);">0%</strong>
+          </div>
+          <div class="accuracy-meter"><div class="accuracy-meter-fill" id="live-acc-fill" style="width:0%;"></div></div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>รหัสนักเรียน</th>
+              <th>ชื่อเล่น</th>
+              <th>คะแนนสะสม</th>
+              <th>สถานะรอบปัจจุบัน</th>
+            </tr>
+          </thead>
+          <tbody id="monitor-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- Tab 3: Class Analytics & CSV -->
+      <section id="tab-analytics" class="tab-panel panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2 style="margin:0;">วิเคราะห์ความเข้าใจแยกตามตัวชี้วัด</h2>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-refresh-analytics" class="btn btn-outline">รีเฟรชข้อมูล</button>
+            <button id="btn-export-csv" class="btn btn-primary">ส่งออกรายงาน CSV</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="panel" style="background:var(--bg-card);">
+            <h3 style="margin-top:0;">ความแม่นยำเฉลี่ยแยกตามหัวข้อ</h3>
+            <div class="bar-chart" id="analytics-bars"></div>
+          </div>
+          <div class="panel" style="background:var(--bg-card);">
+            <h3 style="margin-top:0;">นักเรียนที่ควรเสริมความเข้าใจเพิ่มเติม (&lt; 65%)</h3>
+            <div id="support-students"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/ui/teacher-ui.js"></script>
+</body>
+</html>

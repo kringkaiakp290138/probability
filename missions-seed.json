@@ -1,0 +1,3399 @@
+{
+  "version": "1.0.0",
+  "count": 24,
+  "missions": [
+    {
+      "id": "M1-01",
+      "tier": 1,
+      "basePoints": 2,
+      "topicTag": "sample_space",
+      "topicLabel": "ปริภูมิตัวอย่างและการทดลองสุ่ม",
+      "title": "สัญญาณเหรียญคู่",
+      "prompt": "โยนเหรียญสัญญาณเที่ยงตรง 3 เหรียญพร้อมกัน 1 ครั้ง (H = หัว, T = ก้อย)",
+      "eventConditionLabel": "ออกหัว (H) อย่างน้อย 2 เหรียญ",
+      "reTargetLabel": "ออกหัว (H) อย่างน้อย 1 เหรียญ",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "HHH",
+          "label": "HHH",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HHT",
+          "label": "HHT",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HTH",
+          "label": "HTH",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HTT",
+          "label": "HTT",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "THH",
+          "label": "THH",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "THT",
+          "label": "THT",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "TTH",
+          "label": "TTH",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "TTT",
+          "label": "TTT",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 8,
+        "nE": 4,
+        "fraction": "1/2",
+        "decimal": 0.5,
+        "nE_reTarget": 7,
+        "fraction_reTarget": "7/8",
+        "decimal_reTarget": 0.875
+      },
+      "explanation": "ผลลัพธ์ทั้งหมด n(S) = 8 แบบ ได้แก่ {HHH, HHT, HTH, THH, HTT, THT, TTH, TTT} ออกหัวอย่างน้อย 2 เหรียญมี 4 แบบ ดังนั้น P(E) = 4/8 = 1/2 = 0.5",
+      "reTargetExplanation": "ออกหัวอย่างน้อย 1 เหรียญ คือทุกแบบยกเว้น TTT มี 7 แบบ ดังนั้น P(E') = 7/8 = 0.875"
+    },
+    {
+      "id": "M1-02",
+      "tier": 1,
+      "basePoints": 2,
+      "topicTag": "single_draw",
+      "topicLabel": "การสุ่มหยิบ 1 ชิ้นและจำนวนเฉพาะ",
+      "title": "รหัสตู้เซฟ 12 ใบ",
+      "prompt": "กองการ์ดรหัส 12 ใบ (สีแดงเลข 1–6 และสีน้ำเงินเลข 1–6) สุ่มหยิบ 1 ใบ",
+      "eventConditionLabel": "ได้หมายเลขที่เป็นจำนวนเฉพาะ",
+      "reTargetLabel": "ได้จำนวนเฉพาะ หรือ เลข 1",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "R1",
+          "label": "แดง-1",
+          "group": "R",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R2",
+          "label": "แดง-2",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R3",
+          "label": "แดง-3",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R4",
+          "label": "แดง-4",
+          "group": "R",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "R5",
+          "label": "แดง-5",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R6",
+          "label": "แดง-6",
+          "group": "R",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B1",
+          "label": "น้ำเงิน-1",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B2",
+          "label": "น้ำเงิน-2",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B3",
+          "label": "น้ำเงิน-3",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B4",
+          "label": "น้ำเงิน-4",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B5",
+          "label": "น้ำเงิน-5",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B6",
+          "label": "น้ำเงิน-6",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 12,
+        "nE": 6,
+        "fraction": "1/2",
+        "decimal": 0.5,
+        "nE_reTarget": 8,
+        "fraction_reTarget": "2/3",
+        "decimal_reTarget": 0.6667
+      },
+      "explanation": "จำนวนเฉพาะในช่วง 1–6 คือ {2, 3, 5} (เลข 1 ไม่ใช่จำนวนเฉพาะ) มีสีละ 3 ใบ รวม n(E) = 6 จาก n(S) = 12 ดังนั้น P(E) = 6/12 = 1/2 = 0.5",
+      "reTargetExplanation": "จำนวนเฉพาะหรือเลข 1 คือ {1, 2, 3, 5} มีสีละ 4 ใบ รวม n(E') = 8 จาก 12 ใบ ดังนั้น P(E') = 8/12 = 2/3"
+    },
+    {
+      "id": "M1-03",
+      "tier": 1,
+      "basePoints": 2,
+      "topicTag": "complement",
+      "topicLabel": "เหตุการณ์ส่วนเติมเต็ม",
+      "title": "ประตูรหัสสี",
+      "prompt": "กล่องรหัสมีชิปสีแดง 4 ชิ้น, น้ำเงิน 3 ชิ้น และเขียว 3 ชิ้น สุ่มหยิบ 1 ชิ้น",
+      "eventConditionLabel": "ได้ชิปที่ไม่ใช่สีแดง",
+      "reTargetLabel": "ได้ชิปสีแดง หรือ สีเขียว",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "R1",
+          "label": "แดง-1",
+          "group": "R",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R2",
+          "label": "แดง-2",
+          "group": "R",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R3",
+          "label": "แดง-3",
+          "group": "R",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R4",
+          "label": "แดง-4",
+          "group": "R",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B1",
+          "label": "น้ำเงิน-1",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B2",
+          "label": "น้ำเงิน-2",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B3",
+          "label": "น้ำเงิน-3",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "G1",
+          "label": "เขียว-1",
+          "group": "G",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "G2",
+          "label": "เขียว-2",
+          "group": "G",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "G3",
+          "label": "เขียว-3",
+          "group": "G",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 10,
+        "nE": 6,
+        "fraction": "3/5",
+        "decimal": 0.6,
+        "nE_reTarget": 7,
+        "fraction_reTarget": "7/10",
+        "decimal_reTarget": 0.7
+      },
+      "explanation": "มีชิปทั้งหมด n(S) = 10 ชิ้น ชิปที่ไม่ใช่สีแดงคือน้ำเงิน 3 + เขียว 3 = 6 ชิ้น (หรือ 1 - 4/10) ดังนั้น P(E) = 6/10 = 3/5 = 0.6",
+      "reTargetExplanation": "ชิปสีแดง 4 ชิ้น รวมกับสีเขียว 3 ชิ้น ได้ n(E') = 7 ชิ้น ดังนั้น P(E') = 7/10 = 0.7"
+    },
+    {
+      "id": "M1-04",
+      "tier": 1,
+      "basePoints": 2,
+      "topicTag": "sample_space",
+      "topicLabel": "ปริภูมิตัวอย่างและการทดลองสุ่ม",
+      "title": "ลูกเต๋าถอดรหัสเดี่ยว",
+      "prompt": "ทอดลูกเต๋าถอดรหัสเที่ยงตรง 1 ลูก 1 ครั้ง",
+      "eventConditionLabel": "ได้แต้มมากกว่า 4",
+      "reTargetLabel": "ได้แต้มตั้งแต่ 4 ขึ้นไป",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "D1",
+          "label": "แต้ม 1",
+          "group": "dice",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2",
+          "label": "แต้ม 2",
+          "group": "dice",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3",
+          "label": "แต้ม 3",
+          "group": "dice",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4",
+          "label": "แต้ม 4",
+          "group": "dice",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5",
+          "label": "แต้ม 5",
+          "group": "dice",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6",
+          "label": "แต้ม 6",
+          "group": "dice",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 6,
+        "nE": 2,
+        "fraction": "1/3",
+        "decimal": 0.3333,
+        "nE_reTarget": 3,
+        "fraction_reTarget": "1/2",
+        "decimal_reTarget": 0.5
+      },
+      "explanation": "ปริภูมิตัวอย่าง S = {1, 2, 3, 4, 5, 6} มี n(S) = 6 แต้มที่มากกว่า 4 คือ {5, 6} มี n(E) = 2 ดังนั้น P(E) = 2/6 = 1/3",
+      "reTargetExplanation": "แต้มตั้งแต่ 4 ขึ้นไปรวมเลข 4 ด้วย คือ {4, 5, 6} มี n(E') = 3 ดังนั้น P(E') = 3/6 = 1/2 = 0.5"
+    },
+    {
+      "id": "M1-05",
+      "tier": 1,
+      "basePoints": 2,
+      "topicTag": "single_draw",
+      "topicLabel": "การสุ่มหยิบ 1 ชิ้นและจำนวนเฉพาะ",
+      "title": "วงล้อเรดาร์ 8 ช่อง",
+      "prompt": "หมุนวงล้อเรดาร์แบ่ง 8 ช่องเท่ากัน หมายเลข 1 ถึง 8 จำนวน 1 ครั้ง",
+      "eventConditionLabel": "ได้หมายเลขที่หารด้วย 2 ลงตัว",
+      "reTargetLabel": "ได้หมายเลขที่หารด้วย 2 หรือ 3 ลงตัว",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "W1",
+          "label": "ช่อง 1",
+          "group": "wheel",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "W2",
+          "label": "ช่อง 2",
+          "group": "wheel",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "W3",
+          "label": "ช่อง 3",
+          "group": "wheel",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "W4",
+          "label": "ช่อง 4",
+          "group": "wheel",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "W5",
+          "label": "ช่อง 5",
+          "group": "wheel",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "W6",
+          "label": "ช่อง 6",
+          "group": "wheel",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "W7",
+          "label": "ช่อง 7",
+          "group": "wheel",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "W8",
+          "label": "ช่อง 8",
+          "group": "wheel",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 8,
+        "nE": 4,
+        "fraction": "1/2",
+        "decimal": 0.5,
+        "nE_reTarget": 5,
+        "fraction_reTarget": "5/8",
+        "decimal_reTarget": 0.625
+      },
+      "explanation": "เลข 1–8 ที่หารด้วย 2 ลงตัวคือ {2, 4, 6, 8} มี n(E) = 4 จาก n(S) = 8 ดังนั้น P(E) = 4/8 = 1/2 = 0.5",
+      "reTargetExplanation": "เลขที่หารด้วย 2 หรือ 3 ลงตัวคือ {2, 3, 4, 6, 8} มี n(E') = 5 (ระวังไม่นับเลข 6 ซ้ำ) ดังนั้น P(E') = 5/8 = 0.625"
+    },
+    {
+      "id": "M1-06",
+      "tier": 1,
+      "basePoints": 2,
+      "topicTag": "single_draw",
+      "topicLabel": "การสุ่มหยิบ 1 ชิ้นและจำนวนเฉพาะ",
+      "title": "ซองเอกสารลับ 10 ซอง",
+      "prompt": "ซองเอกสารลับหมายเลข 1 ถึง 10 สุ่มหยิบขึ้นมาตรวจสอบ 1 ซอง",
+      "eventConditionLabel": "ได้หมายเลขที่หารด้วย 3 ลงตัว",
+      "reTargetLabel": "ได้หมายเลขที่หารด้วย 2 หรือ 5 ลงตัว",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "E1",
+          "label": "ซอง #1",
+          "group": "env",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "E2",
+          "label": "ซอง #2",
+          "group": "env",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "E3",
+          "label": "ซอง #3",
+          "group": "env",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "E4",
+          "label": "ซอง #4",
+          "group": "env",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "E5",
+          "label": "ซอง #5",
+          "group": "env",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "E6",
+          "label": "ซอง #6",
+          "group": "env",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "E7",
+          "label": "ซอง #7",
+          "group": "env",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "E8",
+          "label": "ซอง #8",
+          "group": "env",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "E9",
+          "label": "ซอง #9",
+          "group": "env",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "E10",
+          "label": "ซอง #10",
+          "group": "env",
+          "isEvent": false,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 10,
+        "nE": 3,
+        "fraction": "3/10",
+        "decimal": 0.3,
+        "nE_reTarget": 6,
+        "fraction_reTarget": "3/5",
+        "decimal_reTarget": 0.6
+      },
+      "explanation": "เลข 1–10 ที่หารด้วย 3 ลงตัวคือ {3, 6, 9} มี n(E) = 3 จาก n(S) = 10 ดังนั้น P(E) = 3/10 = 0.3",
+      "reTargetExplanation": "เลขที่หารด้วย 2 หรือ 5 ลงตัวคือ {2, 4, 5, 6, 8, 10} มี n(E') = 6 (ไม่นับเลข 10 ซ้ำ) ดังนั้น P(E') = 6/10 = 3/5 = 0.6"
+    },
+    {
+      "id": "M1-07",
+      "tier": 1,
+      "basePoints": 2,
+      "topicTag": "sample_space",
+      "topicLabel": "ปริภูมิตัวอย่างและการทดลองสุ่ม",
+      "title": "ช่องสัญญาณรหัส SECRET",
+      "prompt": "การ์ดตัวอักษร 6 ใบจากคำว่า S-E-C-R-E-T คว่ำคละกันอยู่ สุ่มหยิบ 1 ใบ",
+      "eventConditionLabel": "ได้ตัวอักษร E",
+      "reTargetLabel": "ได้ตัวอักษร E หรือ T",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "L1",
+          "label": "S (#1)",
+          "group": "char",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "L2",
+          "label": "E (#2)",
+          "group": "char",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "L3",
+          "label": "C (#3)",
+          "group": "char",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "L4",
+          "label": "R (#4)",
+          "group": "char",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "L5",
+          "label": "E (#5)",
+          "group": "char",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "L6",
+          "label": "T (#6)",
+          "group": "char",
+          "isEvent": false,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 6,
+        "nE": 2,
+        "fraction": "1/3",
+        "decimal": 0.3333,
+        "nE_reTarget": 3,
+        "fraction_reTarget": "1/2",
+        "decimal_reTarget": 0.5
+      },
+      "explanation": "คำว่า SECRET มีการ์ดทั้งหมด n(S) = 6 ใบ โดยมีตัว E อยู่ 2 ใบ (นับแยกแต่ละใบ) ดังนั้น P(E) = 2/6 = 1/3",
+      "reTargetExplanation": "มีตัว E 2 ใบ และตัว T 1 ใบ รวม n(E') = 3 จาก 6 ใบ ดังนั้น P(E') = 3/6 = 1/2 = 0.5"
+    },
+    {
+      "id": "M1-08",
+      "tier": 1,
+      "basePoints": 2,
+      "topicTag": "complement",
+      "topicLabel": "เหตุการณ์ส่วนเติมเต็ม",
+      "title": "กล่องกุญแจ 9 ดอก",
+      "prompt": "กล่องนิรภัยมีกุญแจทอง 3 ดอก, เงิน 4 ดอก และทองแดง 2 ดอก สุ่มหยิบ 1 ดอก",
+      "eventConditionLabel": "ได้กุญแจทอง หรือ ทองแดง",
+      "reTargetLabel": "ไม่ใช่กุญแจทองแดง",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "KG1",
+          "label": "ทอง-1",
+          "group": "Y",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "KG2",
+          "label": "ทอง-2",
+          "group": "Y",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "KG3",
+          "label": "ทอง-3",
+          "group": "Y",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "KS1",
+          "label": "เงิน-1",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "KS2",
+          "label": "เงิน-2",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "KS3",
+          "label": "เงิน-3",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "KS4",
+          "label": "เงิน-4",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "KB1",
+          "label": "ทองแดง-1",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "KB2",
+          "label": "ทองแดง-2",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 9,
+        "nE": 5,
+        "fraction": "5/9",
+        "decimal": 0.5556,
+        "nE_reTarget": 7,
+        "fraction_reTarget": "7/9",
+        "decimal_reTarget": 0.7778
+      },
+      "explanation": "มีกุญแจทั้งหมด n(S) = 9 ดอก กุญแจทอง 3 + ทองแดง 2 = 5 ดอก ดังนั้น P(E) = 5/9",
+      "reTargetExplanation": "กุญแจที่ไม่ใช่ทองแดงคือ ทอง 3 + เงิน 4 = 7 ดอก (หรือ 1 - 2/9) ดังนั้น P(E') = 7/9"
+    },
+    {
+      "id": "M2-01",
+      "tier": 2,
+      "basePoints": 4,
+      "topicTag": "two_dice",
+      "topicLabel": "การทดลองสุ่มลูกเต๋า 2 ลูก",
+      "title": "เจาะไฟร์วอลล์ลูกเต๋าคู่",
+      "prompt": "ทอดลูกเต๋าถอดรหัส 2 ลูกพร้อมกัน 1 ครั้ง",
+      "eventConditionLabel": "ผลบวกของแต้มมากกว่า 8",
+      "reTargetLabel": "ผลบวกของแต้มตั้งแต่ 8 ขึ้นไป",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "D1_1",
+          "label": "(1,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_2",
+          "label": "(1,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_3",
+          "label": "(1,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_4",
+          "label": "(1,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_5",
+          "label": "(1,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_6",
+          "label": "(1,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_1",
+          "label": "(2,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_2",
+          "label": "(2,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_3",
+          "label": "(2,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_4",
+          "label": "(2,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_5",
+          "label": "(2,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_6",
+          "label": "(2,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_1",
+          "label": "(3,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_2",
+          "label": "(3,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_3",
+          "label": "(3,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_4",
+          "label": "(3,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_5",
+          "label": "(3,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_6",
+          "label": "(3,6)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_1",
+          "label": "(4,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_2",
+          "label": "(4,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_3",
+          "label": "(4,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_4",
+          "label": "(4,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_5",
+          "label": "(4,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_6",
+          "label": "(4,6)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_1",
+          "label": "(5,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_2",
+          "label": "(5,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_3",
+          "label": "(5,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_4",
+          "label": "(5,4)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_5",
+          "label": "(5,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_6",
+          "label": "(5,6)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_1",
+          "label": "(6,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_2",
+          "label": "(6,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_3",
+          "label": "(6,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_4",
+          "label": "(6,4)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_5",
+          "label": "(6,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_6",
+          "label": "(6,6)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 36,
+        "nE": 10,
+        "fraction": "5/18",
+        "decimal": 0.2778,
+        "nE_reTarget": 15,
+        "fraction_reTarget": "5/12",
+        "decimal_reTarget": 0.4167
+      },
+      "explanation": "n(S) = 6 × 6 = 36 แบบ ผลบวก > 8 ได้แก่ 9 (4 แบบ), 10 (3 แบบ), 11 (2 แบบ), 12 (1 แบบ) รวม n(E) = 10 ดังนั้น P(E) = 10/36 = 5/18",
+      "reTargetExplanation": "ผลบวกตั้งแต่ 8 ขึ้นไป เพิ่มผลบวก 8 อีก 5 แบบ รวม n(E') = 15 ดังนั้น P(E') = 15/36 = 5/12"
+    },
+    {
+      "id": "M2-02",
+      "tier": 2,
+      "basePoints": 4,
+      "topicTag": "without_replacement",
+      "topicLabel": "การหยิบแบบไม่ใส่คืน",
+      "title": "รหัสลับ 2 หลัก",
+      "prompt": "การ์ดเลข {1, 2, 3, 4, 5} สุ่มหยิบทีละใบ 2 ครั้งแบบไม่ใส่คืน เพื่อสร้างจำนวน 2 หลัก",
+      "eventConditionLabel": "ได้จำนวนคู่",
+      "reTargetLabel": "ได้จำนวนที่มากกว่า 30",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "N12",
+          "label": "12",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "N13",
+          "label": "13",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "N14",
+          "label": "14",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "N15",
+          "label": "15",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "N21",
+          "label": "21",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "N23",
+          "label": "23",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "N24",
+          "label": "24",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "N25",
+          "label": "25",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "N31",
+          "label": "31",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N32",
+          "label": "32",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N34",
+          "label": "34",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N35",
+          "label": "35",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N41",
+          "label": "41",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N42",
+          "label": "42",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N43",
+          "label": "43",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N45",
+          "label": "45",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N51",
+          "label": "51",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N52",
+          "label": "52",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N53",
+          "label": "53",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "N54",
+          "label": "54",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 20,
+        "nE": 8,
+        "fraction": "2/5",
+        "decimal": 0.4,
+        "nE_reTarget": 12,
+        "fraction_reTarget": "3/5",
+        "decimal_reTarget": 0.6
+      },
+      "explanation": "หยิบไม่ใส่คืนได้ n(S) = 5 × 4 = 20 จำนวน จำนวนคู่ลงท้ายด้วย 2 หรือ 4 (2 วิธี) หลักสิบเลือกได้อีก 4 วิธี รวม n(E) = 8 ดังนั้น P(E) = 8/20 = 2/5 = 0.4",
+      "reTargetExplanation": "จำนวนที่มากกว่า 30 ขึ้นต้นด้วย {3, 4, 5} (3 วิธี) หลักหน่วยเลือกจากที่เหลือ 4 วิธี รวม n(E') = 12 ดังนั้น P(E') = 12/20 = 3/5 = 0.6"
+    },
+    {
+      "id": "M2-03",
+      "tier": 2,
+      "basePoints": 4,
+      "topicTag": "simultaneous_draw",
+      "topicLabel": "การสุ่มหยิบพร้อมกัน",
+      "title": "ตัดสายชนวนคู่",
+      "prompt": "สายไฟสีแดง 3 เส้น (แดง1–3) และสีน้ำเงิน 2 เส้น (น้ำเงิน1–2) สุ่มหยิบพร้อมกัน 2 เส้น",
+      "eventConditionLabel": "ได้สายไฟสีต่างกัน",
+      "reTargetLabel": "ได้สายไฟสีแดงอย่างน้อย 1 เส้น",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "R1_R2",
+          "label": "แดง1+แดง2",
+          "group": "wire",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R1_R3",
+          "label": "แดง1+แดง3",
+          "group": "wire",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R1_B1",
+          "label": "แดง1+น้ำเงิน1",
+          "group": "wire",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R1_B2",
+          "label": "แดง1+น้ำเงิน2",
+          "group": "wire",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R2_R3",
+          "label": "แดง2+แดง3",
+          "group": "wire",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R2_B1",
+          "label": "แดง2+น้ำเงิน1",
+          "group": "wire",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R2_B2",
+          "label": "แดง2+น้ำเงิน2",
+          "group": "wire",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R3_B1",
+          "label": "แดง3+น้ำเงิน1",
+          "group": "wire",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R3_B2",
+          "label": "แดง3+น้ำเงิน2",
+          "group": "wire",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B1_B2",
+          "label": "น้ำเงิน1+น้ำเงิน2",
+          "group": "wire",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 10,
+        "nE": 6,
+        "fraction": "3/5",
+        "decimal": 0.6,
+        "nE_reTarget": 9,
+        "fraction_reTarget": "9/10",
+        "decimal_reTarget": 0.9
+      },
+      "explanation": "สุ่มหยิบพร้อมกัน 2 จาก 5 เส้นได้ n(S) = 10 คู่ คู่สีต่างกันคือ แดง 3 × น้ำเงิน 2 = 6 คู่ ดังนั้น P(E) = 6/10 = 3/5 = 0.6",
+      "reTargetExplanation": "ได้สีแดงอย่างน้อย 1 เส้น คือทุกคู่ยกเว้น (น้ำเงิน1+น้ำเงิน2) มี n(E') = 9 คู่ ดังนั้น P(E') = 9/10 = 0.9"
+    },
+    {
+      "id": "M2-04",
+      "tier": 2,
+      "basePoints": 4,
+      "topicTag": "sample_space",
+      "topicLabel": "ปริภูมิตัวอย่างและการทดลองสุ่ม",
+      "title": "เหรียญคู่กับลูกเต๋า",
+      "prompt": "โยนเหรียญเที่ยงตรง 1 เหรียญ และทอดลูกเต๋า 1 ลูกพร้อมกัน",
+      "eventConditionLabel": "เหรียญออกหัว (H) และลูกเต๋าได้แต้มคู่",
+      "reTargetLabel": "เหรียญออกหัว (H) และลูกเต๋าได้แต้มตั้งแต่ 3 ขึ้นไป",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "H1",
+          "label": "H-1",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "H2",
+          "label": "H-2",
+          "group": "coin_die",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "H3",
+          "label": "H-3",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "H4",
+          "label": "H-4",
+          "group": "coin_die",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "H5",
+          "label": "H-5",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "H6",
+          "label": "H-6",
+          "group": "coin_die",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T1",
+          "label": "T-1",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "T2",
+          "label": "T-2",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "T3",
+          "label": "T-3",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "T4",
+          "label": "T-4",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "T5",
+          "label": "T-5",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "T6",
+          "label": "T-6",
+          "group": "coin_die",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 12,
+        "nE": 3,
+        "fraction": "1/4",
+        "decimal": 0.25,
+        "nE_reTarget": 4,
+        "fraction_reTarget": "1/3",
+        "decimal_reTarget": 0.3333
+      },
+      "explanation": "ผลลัพธ์ทั้งหมด n(S) = 2 × 6 = 12 แบบ เหตุการณ์หัวกับแต้มคู่คือ {H-2, H-4, H-6} มี n(E) = 3 ดังนั้น P(E) = 3/12 = 1/4 = 0.25",
+      "reTargetExplanation": "หัวกับแต้มตั้งแต่ 3 ขึ้นไปคือ {H-3, H-4, H-5, H-6} มี n(E') = 4 ดังนั้น P(E') = 4/12 = 1/3"
+    },
+    {
+      "id": "M2-05",
+      "tier": 2,
+      "basePoints": 4,
+      "topicTag": "two_dice",
+      "topicLabel": "การทดลองสุ่มลูกเต๋า 2 ลูก",
+      "title": "หน้าเบิ้ลถอดรหัส",
+      "prompt": "ทอดลูกเต๋าถอดรหัส 2 ลูกพร้อมกัน 1 ครั้ง",
+      "eventConditionLabel": "ได้แต้มเหมือนกันทั้งสองลูก (หน้าเบิ้ล)",
+      "reTargetLabel": "ผลต่างของแต้มทั้งสองลูกไม่เกิน 1",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "D1_1",
+          "label": "(1,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D1_2",
+          "label": "(1,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D1_3",
+          "label": "(1,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_4",
+          "label": "(1,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_5",
+          "label": "(1,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_6",
+          "label": "(1,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_1",
+          "label": "(2,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_2",
+          "label": "(2,2)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_3",
+          "label": "(2,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_4",
+          "label": "(2,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_5",
+          "label": "(2,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_6",
+          "label": "(2,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_1",
+          "label": "(3,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_2",
+          "label": "(3,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_3",
+          "label": "(3,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_4",
+          "label": "(3,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_5",
+          "label": "(3,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_6",
+          "label": "(3,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_1",
+          "label": "(4,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_2",
+          "label": "(4,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_3",
+          "label": "(4,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_4",
+          "label": "(4,4)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_5",
+          "label": "(4,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_6",
+          "label": "(4,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_1",
+          "label": "(5,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_2",
+          "label": "(5,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_3",
+          "label": "(5,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_4",
+          "label": "(5,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_5",
+          "label": "(5,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_6",
+          "label": "(5,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_1",
+          "label": "(6,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_2",
+          "label": "(6,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_3",
+          "label": "(6,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_4",
+          "label": "(6,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_5",
+          "label": "(6,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_6",
+          "label": "(6,6)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 36,
+        "nE": 6,
+        "fraction": "1/6",
+        "decimal": 0.1667,
+        "nE_reTarget": 16,
+        "fraction_reTarget": "4/9",
+        "decimal_reTarget": 0.4444
+      },
+      "explanation": "n(S) = 36 แบบ หน้าเบิ้ลคือ {(1,1),(2,2),(3,3),(4,4),(5,5),(6,6)} มี n(E) = 6 ดังนั้น P(E) = 6/36 = 1/6",
+      "reTargetExplanation": "ผลต่างไม่เกิน 1 คือผลต่างเป็น 0 (6 แบบ) รวมกับผลต่างเป็น 1 (10 แบบ) ได้ n(E') = 16 ดังนั้น P(E') = 16/36 = 4/9"
+    },
+    {
+      "id": "M2-06",
+      "tier": 2,
+      "basePoints": 4,
+      "topicTag": "simultaneous_draw",
+      "topicLabel": "การสุ่มหยิบพร้อมกัน",
+      "title": "แฟ้มลับ 2 แฟ้ม",
+      "prompt": "ในตู้มีแฟ้มจริง 4 แฟ้ม และแฟ้มปลอม 2 แฟ้ม สุ่มหยิบพร้อมกัน 2 แฟ้ม",
+      "eventConditionLabel": "ได้แฟ้มจริงทั้ง 2 แฟ้ม",
+      "reTargetLabel": "ได้แฟ้มจริงอย่างน้อย 1 แฟ้ม",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "T1_T2",
+          "label": "จริง1+จริง2",
+          "group": "file",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T1_T3",
+          "label": "จริง1+จริง3",
+          "group": "file",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T1_T4",
+          "label": "จริง1+จริง4",
+          "group": "file",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T1_F1",
+          "label": "จริง1+ปลอม1",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T1_F2",
+          "label": "จริง1+ปลอม2",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T2_T3",
+          "label": "จริง2+จริง3",
+          "group": "file",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T2_T4",
+          "label": "จริง2+จริง4",
+          "group": "file",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T2_F1",
+          "label": "จริง2+ปลอม1",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T2_F2",
+          "label": "จริง2+ปลอม2",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T3_T4",
+          "label": "จริง3+จริง4",
+          "group": "file",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T3_F1",
+          "label": "จริง3+ปลอม1",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T3_F2",
+          "label": "จริง3+ปลอม2",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T4_F1",
+          "label": "จริง4+ปลอม1",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "T4_F2",
+          "label": "จริง4+ปลอม2",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F1_F2",
+          "label": "ปลอม1+ปลอม2",
+          "group": "file",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 15,
+        "nE": 6,
+        "fraction": "2/5",
+        "decimal": 0.4,
+        "nE_reTarget": 14,
+        "fraction_reTarget": "14/15",
+        "decimal_reTarget": 0.9333
+      },
+      "explanation": "หยิบพร้อมกัน 2 จาก 6 แฟ้มได้ n(S) = 15 คู่ หยิบแฟ้มจริง 2 จาก 4 แฟ้มได้ n(E) = 6 คู่ ดังนั้น P(E) = 6/15 = 2/5 = 0.4",
+      "reTargetExplanation": "ได้แฟ้มจริงอย่างน้อย 1 แฟ้ม คือทุกคู่ยกเว้น (ปลอม1+ปลอม2) มี n(E') = 14 คู่ ดังนั้น P(E') = 14/15"
+    },
+    {
+      "id": "M2-07",
+      "tier": 2,
+      "basePoints": 4,
+      "topicTag": "compound_event",
+      "topicLabel": "เหตุการณ์ซ้อน (และ / หรือ)",
+      "title": "กองการ์ดสายลับ 16 ใบ",
+      "prompt": "กองการ์ด 4 สี (แดง, น้ำเงิน, เขียว, เหลือง) สีละเลข 1–4 รวม 16 ใบ สุ่มหยิบ 1 ใบ",
+      "eventConditionLabel": "ได้สีแดง หรือ ได้เลข 4",
+      "reTargetLabel": "ได้สีแดง หรือ ได้เลขคู่",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "R1",
+          "label": "แดง-1",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R2",
+          "label": "แดง-2",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R3",
+          "label": "แดง-3",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R4",
+          "label": "แดง-4",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B1",
+          "label": "น้ำเงิน-1",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B2",
+          "label": "น้ำเงิน-2",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B3",
+          "label": "น้ำเงิน-3",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B4",
+          "label": "น้ำเงิน-4",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "G1",
+          "label": "เขียว-1",
+          "group": "G",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "G2",
+          "label": "เขียว-2",
+          "group": "G",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "G3",
+          "label": "เขียว-3",
+          "group": "G",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "G4",
+          "label": "เขียว-4",
+          "group": "G",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "Y1",
+          "label": "เหลือง-1",
+          "group": "Y",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "Y2",
+          "label": "เหลือง-2",
+          "group": "Y",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "Y3",
+          "label": "เหลือง-3",
+          "group": "Y",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "Y4",
+          "label": "เหลือง-4",
+          "group": "Y",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 16,
+        "nE": 7,
+        "fraction": "7/16",
+        "decimal": 0.4375,
+        "nE_reTarget": 10,
+        "fraction_reTarget": "5/8",
+        "decimal_reTarget": 0.625
+      },
+      "explanation": "สีแดงมี 4 ใบ เลข 4 มี 4 ใบ แต่ 'แดง-4' ซ้ำกัน 1 ใบ จึงได้ n(E) = 4 + 4 - 1 = 7 ใบ จาก 16 ใบ ดังนั้น P(E) = 7/16",
+      "reTargetExplanation": "สีแดง 4 ใบ รวมเลขคู่ 8 ใบ ลบใบซ้ำ (แดง-2, แดง-4) 2 ใบ ได้ n(E') = 10 ใบ ดังนั้น P(E') = 10/16 = 5/8 = 0.625"
+    },
+    {
+      "id": "M2-08",
+      "tier": 2,
+      "basePoints": 4,
+      "topicTag": "sample_space",
+      "topicLabel": "ปริภูมิตัวอย่างและการทดลองสุ่ม",
+      "title": "โยนเหรียญ 4 สัญญาณ",
+      "prompt": "โยนเหรียญสัญญาณเที่ยงตรง 4 เหรียญพร้อมกัน 1 ครั้ง",
+      "eventConditionLabel": "ออกหัวเท่ากับออกก้อย (หัว 2, ก้อย 2)",
+      "reTargetLabel": "ออกหัวอย่างน้อย 2 เหรียญ",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "HHHH",
+          "label": "HHHH",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HHHT",
+          "label": "HHHT",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HHTH",
+          "label": "HHTH",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HHTT",
+          "label": "HHTT",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HTHH",
+          "label": "HTHH",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HTHT",
+          "label": "HTHT",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HTTH",
+          "label": "HTTH",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "HTTT",
+          "label": "HTTT",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "THHH",
+          "label": "THHH",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "THHT",
+          "label": "THHT",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "THTH",
+          "label": "THTH",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "THTT",
+          "label": "THTT",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "TTHH",
+          "label": "TTHH",
+          "group": "coin",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "TTHT",
+          "label": "TTHT",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "TTTH",
+          "label": "TTTH",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "TTTT",
+          "label": "TTTT",
+          "group": "coin",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 16,
+        "nE": 6,
+        "fraction": "3/8",
+        "decimal": 0.375,
+        "nE_reTarget": 11,
+        "fraction_reTarget": "11/16",
+        "decimal_reTarget": 0.6875
+      },
+      "explanation": "ผลลัพธ์ทั้งหมด n(S) = 2^4 = 16 แบบ ออกหัว 2 ก้อย 2 มี 6 แบบ {HHTT, HTHT, HTTH, THHT, THTH, TTHH} ดังนั้น P(E) = 6/16 = 3/8 = 0.375",
+      "reTargetExplanation": "ออกหัวอย่างน้อย 2 เหรียญ คือ หัว 2 (6 แบบ) + หัว 3 (4 แบบ) + หัว 4 (1 แบบ) = 11 แบบ ดังนั้น P(E') = 11/16"
+    },
+    {
+      "id": "M3-01",
+      "tier": 3,
+      "basePoints": 6,
+      "topicTag": "compound_event",
+      "topicLabel": "เหตุการณ์ซ้อน (และ / หรือ)",
+      "title": "หักเหลี่ยมกองการ์ด",
+      "prompt": "กองรหัส 8 ใบ (แดง 1–4, น้ำเงิน 1–4) ถูกดึง 'แดง-4' และ 'น้ำเงิน-2' ออกไปแล้ว เหลือ 6 ใบ สุ่มหยิบ 1 ใบ",
+      "eventConditionLabel": "ได้สีแดง หรือ เลขคี่",
+      "reTargetLabel": "ได้สีแดง และ เลขคี่",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "R1",
+          "label": "แดง-1",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "R2",
+          "label": "แดง-2",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "R3",
+          "label": "แดง-3",
+          "group": "R",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B1",
+          "label": "น้ำเงิน-1",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B3",
+          "label": "น้ำเงิน-3",
+          "group": "B",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B4",
+          "label": "น้ำเงิน-4",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 6,
+        "nE": 5,
+        "fraction": "5/6",
+        "decimal": 0.8333,
+        "nE_reTarget": 2,
+        "fraction_reTarget": "1/3",
+        "decimal_reTarget": 0.3333
+      },
+      "explanation": "กองที่เหลือมี n(S) = 6 ใบ ใบที่ไม่เข้าเงื่อนไข 'สีแดงหรือเลขคี่' มีใบเดียวคือ น้ำเงิน-4 ดังนั้น n(E) = 5 และ P(E) = 5/6",
+      "reTargetExplanation": "ใบที่เป็นทั้งสีแดงและเลขคี่คือ {แดง-1, แดง-3} มี n(E') = 2 ใบ ดังนั้น P(E') = 2/6 = 1/3"
+    },
+    {
+      "id": "M3-02",
+      "tier": 3,
+      "basePoints": 6,
+      "topicTag": "two_dice",
+      "topicLabel": "การทดลองสุ่มลูกเต๋า 2 ลูก",
+      "title": "ลูกเต๋าเงื่อนไขซ้อน",
+      "prompt": "ทอดลูกเต๋าถอดรหัส 2 ลูกพร้อมกัน 1 ครั้ง",
+      "eventConditionLabel": "ผลคูณของแต้มทั้งสองลูกเป็นจำนวนคี่",
+      "reTargetLabel": "ผลคูณของแต้มทั้งสองลูกหารด้วย 4 ลงตัว",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "D1_1",
+          "label": "(1,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_2",
+          "label": "(1,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_3",
+          "label": "(1,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_4",
+          "label": "(1,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D1_5",
+          "label": "(1,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_6",
+          "label": "(1,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_1",
+          "label": "(2,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_2",
+          "label": "(2,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_3",
+          "label": "(2,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_4",
+          "label": "(2,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_5",
+          "label": "(2,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_6",
+          "label": "(2,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_1",
+          "label": "(3,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_2",
+          "label": "(3,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_3",
+          "label": "(3,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_4",
+          "label": "(3,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_5",
+          "label": "(3,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_6",
+          "label": "(3,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_1",
+          "label": "(4,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_2",
+          "label": "(4,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_3",
+          "label": "(4,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_4",
+          "label": "(4,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_5",
+          "label": "(4,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_6",
+          "label": "(4,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_1",
+          "label": "(5,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_2",
+          "label": "(5,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_3",
+          "label": "(5,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_4",
+          "label": "(5,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_5",
+          "label": "(5,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_6",
+          "label": "(5,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_1",
+          "label": "(6,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_2",
+          "label": "(6,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_3",
+          "label": "(6,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_4",
+          "label": "(6,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_5",
+          "label": "(6,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_6",
+          "label": "(6,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 36,
+        "nE": 9,
+        "fraction": "1/4",
+        "decimal": 0.25,
+        "nE_reTarget": 15,
+        "fraction_reTarget": "5/12",
+        "decimal_reTarget": 0.4167
+      },
+      "explanation": "ผลคูณจะเป็นจำนวนคี่เมื่อทั้งสองลูกออกเลขคี่ ({1,3,5} × {1,3,5}) ได้ n(E) = 3 × 3 = 9 จาก n(S) = 36 ดังนั้น P(E) = 9/36 = 1/4 = 0.25",
+      "reTargetExplanation": "ผลคูณหารด้วย 4 ลงตัว ได้แก่ ทั้งคู่เป็นเลขคู่ (9 แบบ) + ลูกหนึ่งเป็น 4 อีกลูกเป็นคี่ (6 แบบ) รวม n(E') = 15 ดังนั้น P(E') = 15/36 = 5/12"
+    },
+    {
+      "id": "M3-03",
+      "tier": 3,
+      "basePoints": 6,
+      "topicTag": "two_dice",
+      "topicLabel": "การทดลองสุ่มลูกเต๋า 2 ลูก",
+      "title": "ผลบวกจำนวนเฉพาะ",
+      "prompt": "ทอดลูกเต๋าถอดรหัส 2 ลูกพร้อมกัน 1 ครั้ง",
+      "eventConditionLabel": "ผลบวกของแต้มเป็นจำนวนเฉพาะ",
+      "reTargetLabel": "ผลบวกของแต้มเป็นจำนวนเฉพาะ หรือ เท่ากับ 12",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "D1_1",
+          "label": "(1,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D1_2",
+          "label": "(1,2)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D1_3",
+          "label": "(1,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_4",
+          "label": "(1,4)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D1_5",
+          "label": "(1,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_6",
+          "label": "(1,6)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_1",
+          "label": "(2,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_2",
+          "label": "(2,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_3",
+          "label": "(2,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_4",
+          "label": "(2,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_5",
+          "label": "(2,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_6",
+          "label": "(2,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_1",
+          "label": "(3,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_2",
+          "label": "(3,2)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_3",
+          "label": "(3,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_4",
+          "label": "(3,4)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_5",
+          "label": "(3,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_6",
+          "label": "(3,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_1",
+          "label": "(4,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_2",
+          "label": "(4,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_3",
+          "label": "(4,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_4",
+          "label": "(4,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_5",
+          "label": "(4,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_6",
+          "label": "(4,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_1",
+          "label": "(5,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_2",
+          "label": "(5,2)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_3",
+          "label": "(5,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_4",
+          "label": "(5,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_5",
+          "label": "(5,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_6",
+          "label": "(5,6)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_1",
+          "label": "(6,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_2",
+          "label": "(6,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_3",
+          "label": "(6,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_4",
+          "label": "(6,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_5",
+          "label": "(6,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_6",
+          "label": "(6,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 36,
+        "nE": 15,
+        "fraction": "5/12",
+        "decimal": 0.4167,
+        "nE_reTarget": 16,
+        "fraction_reTarget": "4/9",
+        "decimal_reTarget": 0.4444
+      },
+      "explanation": "ผลบวกที่เป็นจำนวนเฉพาะคือ 2 (1 แบบ), 3 (2 แบบ), 5 (4 แบบ), 7 (6 แบบ), 11 (2 แบบ) รวม n(E) = 15 จาก 36 ดังนั้น P(E) = 15/36 = 5/12",
+      "reTargetExplanation": "เพิ่มกรณีผลบวกเท่ากับ 12 คือ (6,6) อีก 1 แบบ รวม n(E') = 16 ดังนั้น P(E') = 16/36 = 4/9"
+    },
+    {
+      "id": "M3-04",
+      "tier": 3,
+      "basePoints": 6,
+      "topicTag": "without_replacement",
+      "topicLabel": "การหยิบแบบไม่ใส่คืน",
+      "title": "ถอดรหัสหารลงตัว",
+      "prompt": "การ์ดเลข {1, 2, 3, 4, 5} สุ่มหยิบทีละใบ 2 ครั้งแบบไม่ใส่คืน สร้างจำนวน 2 หลัก",
+      "eventConditionLabel": "ได้จำนวนที่หารด้วย 3 ลงตัว",
+      "reTargetLabel": "ได้จำนวนที่หารด้วย 3 หรือ 5 ลงตัว",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "D12",
+          "label": "12",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D13",
+          "label": "13",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D14",
+          "label": "14",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D15",
+          "label": "15",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D21",
+          "label": "21",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D23",
+          "label": "23",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D24",
+          "label": "24",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D25",
+          "label": "25",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D31",
+          "label": "31",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D32",
+          "label": "32",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D34",
+          "label": "34",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D35",
+          "label": "35",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D41",
+          "label": "41",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D42",
+          "label": "42",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D43",
+          "label": "43",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D45",
+          "label": "45",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D51",
+          "label": "51",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D52",
+          "label": "52",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D53",
+          "label": "53",
+          "group": "num",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D54",
+          "label": "54",
+          "group": "num",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 20,
+        "nE": 8,
+        "fraction": "2/5",
+        "decimal": 0.4,
+        "nE_reTarget": 10,
+        "fraction_reTarget": "1/2",
+        "decimal_reTarget": 0.5
+      },
+      "explanation": "จำนวน 2 หลักทั้งหมด n(S) = 20 จำนวนที่หารด้วย 3 ลงตัวคือผลบวกเลขโดดหาร 3 ลงตัว ได้แก่ {12,21,15,51,24,42,45,54} มี n(E) = 8 ดังนั้น P(E) = 8/20 = 2/5 = 0.4",
+      "reTargetExplanation": "เพิ่มจำนวนที่ลงท้ายด้วย 5 ที่ยังไม่ได้นับคือ {25, 35} อีก 2 จำนวน รวม n(E') = 10 ดังนั้น P(E') = 10/20 = 1/2 = 0.5"
+    },
+    {
+      "id": "M3-05",
+      "tier": 3,
+      "basePoints": 6,
+      "topicTag": "simultaneous_draw",
+      "topicLabel": "การสุ่มหยิบพร้อมกัน",
+      "title": "จัดชุดปฏิบัติการคู่",
+      "prompt": "สายลับ 5 คน (หญิง 3 คน, ชาย 2 คน) สุ่มเลือกออกปฏิบัติการพร้อมกัน 2 คน",
+      "eventConditionLabel": "ได้สายลับหญิงทั้ง 2 คน",
+      "reTargetLabel": "ได้สายลับหญิงอย่างน้อย 1 คน",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "F1_F2",
+          "label": "หญิง1+หญิง2",
+          "group": "agent",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F1_F3",
+          "label": "หญิง1+หญิง3",
+          "group": "agent",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F1_M1",
+          "label": "หญิง1+ชาย1",
+          "group": "agent",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F1_M2",
+          "label": "หญิง1+ชาย2",
+          "group": "agent",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F2_F3",
+          "label": "หญิง2+หญิง3",
+          "group": "agent",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F2_M1",
+          "label": "หญิง2+ชาย1",
+          "group": "agent",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F2_M2",
+          "label": "หญิง2+ชาย2",
+          "group": "agent",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F3_M1",
+          "label": "หญิง3+ชาย1",
+          "group": "agent",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "F3_M2",
+          "label": "หญิง3+ชาย2",
+          "group": "agent",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "M1_M2",
+          "label": "ชาย1+ชาย2",
+          "group": "agent",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 10,
+        "nE": 3,
+        "fraction": "3/10",
+        "decimal": 0.3,
+        "nE_reTarget": 9,
+        "fraction_reTarget": "9/10",
+        "decimal_reTarget": 0.9
+      },
+      "explanation": "เลือกพร้อมกัน 2 จาก 5 คนได้ n(S) = 10 คู่ คู่หญิงล้วนคือ (หญิง1+2, หญิง1+3, หญิง2+3) มี n(E) = 3 คู่ ดังนั้น P(E) = 3/10 = 0.3",
+      "reTargetExplanation": "ได้สายลับหญิงอย่างน้อย 1 คน คือทุกคู่ยกเว้น (ชาย1+ชาย2) มี n(E') = 9 คู่ ดังนั้น P(E') = 9/10 = 0.9"
+    },
+    {
+      "id": "M3-06",
+      "tier": 3,
+      "basePoints": 6,
+      "topicTag": "simultaneous_draw",
+      "topicLabel": "การสุ่มหยิบพร้อมกัน",
+      "title": "เจาะเซิร์ฟเวอร์เลขเรียง",
+      "prompt": "กล่องรหัสมีลูกบอลหมายเลข {1, 2, 3, 4, 5, 6} สุ่มหยิบพร้อมกัน 2 ลูก",
+      "eventConditionLabel": "ได้หมายเลข 2 ตัวที่อยู่ติดกัน",
+      "reTargetLabel": "ผลบวกของหมายเลขทั้งสองลูกมากกว่า 7",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "B1_2",
+          "label": "{1,2}",
+          "group": "ball",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B1_3",
+          "label": "{1,3}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B1_4",
+          "label": "{1,4}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B1_5",
+          "label": "{1,5}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B1_6",
+          "label": "{1,6}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B2_3",
+          "label": "{2,3}",
+          "group": "ball",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B2_4",
+          "label": "{2,4}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B2_5",
+          "label": "{2,5}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B2_6",
+          "label": "{2,6}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B3_4",
+          "label": "{3,4}",
+          "group": "ball",
+          "isEvent": true,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "B3_5",
+          "label": "{3,5}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B3_6",
+          "label": "{3,6}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B4_5",
+          "label": "{4,5}",
+          "group": "ball",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B4_6",
+          "label": "{4,6}",
+          "group": "ball",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "B5_6",
+          "label": "{5,6}",
+          "group": "ball",
+          "isEvent": true,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 15,
+        "nE": 5,
+        "fraction": "1/3",
+        "decimal": 0.3333,
+        "nE_reTarget": 6,
+        "fraction_reTarget": "2/5",
+        "decimal_reTarget": 0.4
+      },
+      "explanation": "หยิบพร้อมกัน 2 จาก 6 ลูกได้ n(S) = 15 คู่ คู่เลขติดกันคือ {1,2},{2,3},{3,4},{4,5},{5,6} มี n(E) = 5 คู่ ดังนั้น P(E) = 5/15 = 1/3",
+      "reTargetExplanation": "คู่ที่ผลบวก > 7 ได้แก่ {2,6},{3,5},{3,6},{4,5},{4,6},{5,6} มี n(E') = 6 คู่ ดังนั้น P(E') = 6/15 = 2/5 = 0.4"
+    },
+    {
+      "id": "M3-07",
+      "tier": 3,
+      "basePoints": 6,
+      "topicTag": "two_dice",
+      "topicLabel": "การทดลองสุ่มลูกเต๋า 2 ลูก",
+      "title": "ตู้เซฟรหัสเหนือกว่า",
+      "prompt": "ทอดลูกเต๋าถอดรหัส 2 ลูกพร้อมกัน (ลูกสีฟ้าเป็นลูกแรก, ลูกสีแดงเป็นลูกที่สอง)",
+      "eventConditionLabel": "แต้มลูกแรกมากกว่าแต้มลูกที่สอง",
+      "reTargetLabel": "แต้มลูกแรกมากกว่าหรือเท่ากับแต้มลูกที่สอง",
+      "shiftable": false,
+      "sampleSpace": [
+        {
+          "id": "D1_1",
+          "label": "(1,1)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D1_2",
+          "label": "(1,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_3",
+          "label": "(1,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_4",
+          "label": "(1,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_5",
+          "label": "(1,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D1_6",
+          "label": "(1,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_1",
+          "label": "(2,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_2",
+          "label": "(2,2)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D2_3",
+          "label": "(2,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_4",
+          "label": "(2,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_5",
+          "label": "(2,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D2_6",
+          "label": "(2,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_1",
+          "label": "(3,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_2",
+          "label": "(3,2)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_3",
+          "label": "(3,3)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D3_4",
+          "label": "(3,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_5",
+          "label": "(3,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D3_6",
+          "label": "(3,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_1",
+          "label": "(4,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_2",
+          "label": "(4,2)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_3",
+          "label": "(4,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_4",
+          "label": "(4,4)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D4_5",
+          "label": "(4,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D4_6",
+          "label": "(4,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D5_1",
+          "label": "(5,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_2",
+          "label": "(5,2)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_3",
+          "label": "(5,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_4",
+          "label": "(5,4)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_5",
+          "label": "(5,5)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D5_6",
+          "label": "(5,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": false
+        },
+        {
+          "id": "D6_1",
+          "label": "(6,1)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_2",
+          "label": "(6,2)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_3",
+          "label": "(6,3)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_4",
+          "label": "(6,4)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_5",
+          "label": "(6,5)",
+          "group": "dice2",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "D6_6",
+          "label": "(6,6)",
+          "group": "dice2",
+          "isEvent": false,
+          "isReTargetEvent": true
+        }
+      ],
+      "expected": {
+        "nS": 36,
+        "nE": 15,
+        "fraction": "5/12",
+        "decimal": 0.4167,
+        "nE_reTarget": 21,
+        "fraction_reTarget": "7/12",
+        "decimal_reTarget": 0.5833
+      },
+      "explanation": "จาก 36 แบบ หน้าเบิ้ลมี 6 แบบ ที่เหลือ 30 แบบแบ่งครึ่งเท่ากันระหว่างลูกแรกมากกว่ากับลูกที่สองมากกว่า จึงได้ n(E) = 15 ดังนั้น P(E) = 15/36 = 5/12",
+      "reTargetExplanation": "รวมหน้าเบิ้ลอีก 6 แบบ ได้ n(E') = 15 + 6 = 21 ดังนั้น P(E') = 21/36 = 7/12"
+    },
+    {
+      "id": "M3-08",
+      "tier": 3,
+      "basePoints": 6,
+      "topicTag": "expected_value",
+      "topicLabel": "เปรียบเทียบโอกาสและตัดสินใจ",
+      "title": "ทางแยกวัดใจรอบสุดท้าย",
+      "prompt": "กองชิป 12 ชิ้น (ทอง 4, เงิน 5, ดำ 3) ถูกแทรกแซงตัดชิปดำออกไปแล้ว 2 ชิ้น เหลือ 10 ชิ้น สุ่มหยิบ 1 ชิ้น",
+      "eventConditionLabel": "ได้ชิปทอง",
+      "reTargetLabel": "ได้ชิปทอง หรือ ชิปเงิน",
+      "shiftable": true,
+      "sampleSpace": [
+        {
+          "id": "G1",
+          "label": "ทอง-1",
+          "group": "Y",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "G2",
+          "label": "ทอง-2",
+          "group": "Y",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "G3",
+          "label": "ทอง-3",
+          "group": "Y",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "G4",
+          "label": "ทอง-4",
+          "group": "Y",
+          "isEvent": true,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "S1",
+          "label": "เงิน-1",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "S2",
+          "label": "เงิน-2",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "S3",
+          "label": "เงิน-3",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "S4",
+          "label": "เงิน-4",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "S5",
+          "label": "เงิน-5",
+          "group": "B",
+          "isEvent": false,
+          "isReTargetEvent": true
+        },
+        {
+          "id": "K1",
+          "label": "ดำ-1",
+          "group": "R",
+          "isEvent": false,
+          "isReTargetEvent": false
+        }
+      ],
+      "expected": {
+        "nS": 10,
+        "nE": 4,
+        "fraction": "2/5",
+        "decimal": 0.4,
+        "nE_reTarget": 9,
+        "fraction_reTarget": "9/10",
+        "decimal_reTarget": 0.9
+      },
+      "explanation": "หลังตัดชิปดำออก 2 ชิ้น เหลือชิปทั้งหมด n(S) = 10 ชิ้น มีชิปทอง 4 ชิ้น ดังนั้น P(E) = 4/10 = 2/5 = 0.4 (แต้มคาดหวัง = 0.4 × 6 = 2.4 แต้ม)",
+      "reTargetExplanation": "ชิปทอง 4 + เงิน 5 = 9 ชิ้น จาก 10 ชิ้น ดังนั้น P(E') = 9/10 = 0.9"
+    }
+  ]
+}
