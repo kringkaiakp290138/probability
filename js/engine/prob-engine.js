@@ -1,7 +1,6 @@
 /**
- * Probability Engine สำหรับเกม AGENT 0-1
- * คำนวณค่า n(S), n(E), P(E) แบบไดนามิกเมื่อมีการ์ด Shift หรือ Re-Target
- * และตรวจคำตอบเศษส่วน / ทศนิยม / เปอร์เซ็นต์ ของนักเรียน
+ * Probability Engine v2 สำหรับเกม AGENT 0-1
+ * คำนวณค่า n(S), n(E), P(E) แบบไดนามิก และสร้างตัวเลือกปุ่มไว Quick-Lock 4 ตัวเลือกที่ไม่ซ้ำซ้อน
  */
 
 export function gcd(a, b) {
@@ -16,10 +15,7 @@ export function gcd(a, b) {
 }
 
 export function simplifyFraction(numerator, denominator) {
-  if (denominator <= 0) {
-    return { numerator: 0, denominator: 1, text: "0" };
-  }
-  if (numerator === 0) {
+  if (denominator <= 0 || numerator <= 0) {
     return { numerator: 0, denominator: 1, text: "0" };
   }
   const g = gcd(numerator, denominator);
@@ -49,10 +45,95 @@ export function computeLiveProbability(mission, removedIds = [], useReTarget = f
     fraction: simplified.text,
     simplified,
     decimal,
-    percent: Number((decimal * 100).toFixed(2)),
+    percent: Math.round(decimal * 100),
     activeItems,
     eventItems
   };
+}
+
+/**
+ * สร้าง 4 ตัวเลือกปุ่มไว (Quick-Lock Choices) ที่ทุกตัวเลือกมีค่าไม่เท่ากันและไม่ซ้ำกัน
+ */
+export function generateQuickLockChoices(mission, removedIds = [], useReTarget = false) {
+  const stats = computeLiveProbability(mission, removedIds, useReTarget);
+  const { nE, nS } = stats;
+  const origNS = (mission.sampleSpace || []).length;
+  const exactVal = nS > 0 ? nE / nS : 0;
+
+  const choices = [
+    {
+      label: stats.fraction,
+      rawFraction: `${nE}/${nS}`,
+      percent: Math.round(exactVal * 100),
+      value: exactVal,
+      isCorrect: true
+    }
+  ];
+
+  // Candidate pedagogical distractors: off-by-1, forgetting shift, complement, nearby denominators
+  const rawCandidates = [
+    [nE + 1, nS],
+    [nE - 1, nS],
+    [nS - nE, nS],
+    ...(origNS !== nS ? [[nE, origNS], [nE + 1, origNS]] : []),
+    [nE + 2, nS],
+    [nE - 2, nS],
+    [nE, nS + 1],
+    [nE, Math.max(2, nS - 1)],
+    [nE + 1, nS + 2],
+    [Math.max(1, nE - 1), nS + 1],
+    [1, 2],
+    [1, 3],
+    [2, 3],
+    [1, 4],
+    [3, 4],
+    [2, 5],
+    [3, 5]
+  ];
+
+  const isUnique = (val, text) =>
+    choices.every((c) => Math.abs(c.value - val) > 0.015 && c.label !== text);
+
+  for (const [cn, cd] of rawCandidates) {
+    if (choices.length >= 4) break;
+    if (cd <= 0 || cn < 0 || cn > cd) continue;
+    const val = cn / cd;
+    const simp = simplifyFraction(cn, cd);
+    if (isUnique(val, simp.text)) {
+      choices.push({
+        label: simp.text,
+        rawFraction: `${cn}/${cd}`,
+        percent: Math.round(val * 100),
+        value: val,
+        isCorrect: false
+      });
+    }
+  }
+
+  // Fallback sweep if needed
+  for (let d = 5; d <= 12 && choices.length < 4; d++) {
+    for (let n = 1; n < d && choices.length < 4; n++) {
+      const val = n / d;
+      const simp = simplifyFraction(n, d);
+      if (isUnique(val, simp.text)) {
+        choices.push({
+          label: simp.text,
+          rawFraction: `${n}/${d}`,
+          percent: Math.round(val * 100),
+          value: val,
+          isCorrect: false
+        });
+      }
+    }
+  }
+
+  // Shuffle deterministically-safe Fisher-Yates
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+
+  return { choices, stats };
 }
 
 export function parseProbabilityInput(rawInput) {
@@ -60,8 +141,6 @@ export function parseProbabilityInput(rawInput) {
   if (!cleaned) {
     return { valid: false, value: null, normalizedText: "", error: "กรุณาระบุค่าความน่าจะเป็น P(E)" };
   }
-
-  // Percent format e.g. 50% or 27.8%
   if (cleaned.endsWith("%")) {
     const num = Number(cleaned.slice(0, -1));
     if (!Number.isFinite(num) || num < 0 || num > 100) {
@@ -69,8 +148,6 @@ export function parseProbabilityInput(rawInput) {
     }
     return { valid: true, value: num / 100, normalizedText: cleaned, error: null };
   }
-
-  // Fraction format e.g. 5/18
   if (cleaned.includes("/")) {
     const parts = cleaned.split("/");
     if (parts.length !== 2) {
@@ -83,8 +160,6 @@ export function parseProbabilityInput(rawInput) {
     }
     return { valid: true, value: num / den, normalizedText: `${num}/${den}`, error: null };
   }
-
-  // Decimal format e.g. 0.28, 0, 1
   const val = Number(cleaned);
   if (!Number.isFinite(val) || val < 0 || val > 1) {
     return { valid: false, value: null, normalizedText: cleaned, error: "ค่า P(E) ต้องอยู่ระหว่าง 0 ถึง 1" };

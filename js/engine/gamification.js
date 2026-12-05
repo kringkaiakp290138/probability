@@ -18,13 +18,19 @@ export const BADGES = [
     id: "prob_sniper",
     name: "Probability Sniper",
     thaiName: "มือแม่นความน่าจะเป็น",
-    desc: "คำนวณค่า P(E) ถูกต้องครบทั้ง 5 รอบใน 1 เกม"
+    desc: "กดล็อกค่า P(E) ถูกต้องทุกครั้งที่บุก (อย่างน้อย 3 รอบ)"
   },
   {
     id: "bluff_hunter",
     name: "Bluff Hunter",
     thaiName: "นักล่าคำลวง",
-    desc: "จับโกหก (Expose) คู่แข่งได้สำเร็จอย่างน้อย 2 ครั้งสะสม"
+    desc: "จับโกหก (Call Bluff) คู่แข่งสำเร็จสะสม 2 ครั้ง"
+  },
+  {
+    id: "snap_master",
+    name: "High Roller SNAP",
+    thaiName: "เจ้าพ่อเกทับ x2",
+    desc: "ชนะรอบที่มีการเกทับ (SNAP x2) สำเร็จ"
   },
   {
     id: "calculated_risk",
@@ -68,6 +74,7 @@ export function createDefaultProfile(displayName = "Agent", studentCode = "") {
       probAttempts: 0,
       probCorrect: 0,
       bluffCaught: 0,
+      snapWins: 0,
       byTopic: {}
     }
   };
@@ -77,7 +84,12 @@ export function loadLocalProfile() {
   try {
     const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
     if (!raw) return createDefaultProfile();
-    return { ...createDefaultProfile(), ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    return {
+      ...createDefaultProfile(),
+      ...parsed,
+      stats: { ...createDefaultProfile().stats, ...(parsed.stats || {}) }
+    };
   } catch {
     return createDefaultProfile();
   }
@@ -87,17 +99,22 @@ export function saveLocalProfile(profile) {
   try {
     localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
   } catch {
-    // Ignore storage quota errors
+    // ignore
   }
 }
 
 export function evaluateMatchGamification(humanPlayer, roundHistory, standings, existingProfile) {
-  const prev = existingProfile ? JSON.parse(JSON.stringify(existingProfile)) : createDefaultProfile(humanPlayer.displayName, humanPlayer.studentCode);
+  const prev = existingProfile
+    ? JSON.parse(JSON.stringify(existingProfile))
+    : createDefaultProfile(humanPlayer.displayName, humanPlayer.studentCode);
   const oldRank = getRankForXp(prev.xpTotal).current;
 
   const probAttempts = roundHistory.filter((r) => r.humanResult && r.humanResult.probChecked).length;
   const probCorrect = roundHistory.filter((r) => r.humanResult && r.humanResult.isProbCorrect).length;
   const bluffCaughtThisMatch = roundHistory.filter((r) => r.humanResult && r.humanResult.exposeSuccess).length;
+  const snapWinThisMatch = roundHistory.some(
+    (r) => r.stakeMultiplier >= 2 && r.humanResult && r.humanResult.delta > 0
+  );
   const riskyWin = roundHistory.some(
     (r) =>
       r.humanResult &&
@@ -107,10 +124,10 @@ export function evaluateMatchGamification(humanPlayer, roundHistory, standings, 
       r.humanResult.expectedStats.decimal < 0.35
   );
 
-  // Two-axis XP: Competitive XP + Mathematical Accuracy XP
   const placement = standings.findIndex((p) => p.uid === humanPlayer.uid) + 1;
-  const compXp = Math.max(15, 50 - (placement - 1) * 10) + Math.max(0, humanPlayer.score * 2);
-  const accuracyXp = probCorrect * 20;
+  const chipsVal = humanPlayer.chips ?? humanPlayer.score ?? 0;
+  const compXp = Math.max(20, 60 - (placement - 1) * 12) + Math.max(0, chipsVal);
+  const accuracyXp = probCorrect * 25;
   const totalEarnedXp = compXp + accuracyXp;
 
   prev.displayName = humanPlayer.displayName || prev.displayName;
@@ -121,8 +138,8 @@ export function evaluateMatchGamification(humanPlayer, roundHistory, standings, 
   prev.stats.probAttempts += probAttempts;
   prev.stats.probCorrect += probCorrect;
   prev.stats.bluffCaught += bluffCaughtThisMatch;
+  if (snapWinThisMatch) prev.stats.snapWins = (prev.stats.snapWins || 0) + 1;
 
-  // Update per-topic statistics
   for (const r of roundHistory) {
     const hr = r.humanResult;
     if (!hr || !hr.probChecked || !hr.mission) continue;
@@ -134,7 +151,6 @@ export function evaluateMatchGamification(humanPlayer, roundHistory, standings, 
     if (hr.isProbCorrect) prev.stats.byTopic[tag].correct += 1;
   }
 
-  // Check badge unlocks
   const unlockedNow = [];
   const grant = (badgeId) => {
     if (!prev.badges.includes(badgeId)) {
@@ -145,8 +161,9 @@ export function evaluateMatchGamification(humanPlayer, roundHistory, standings, 
   };
 
   grant("first_mission");
-  if (probAttempts >= 5 && probCorrect === 5) grant("prob_sniper");
+  if (probAttempts >= 3 && probCorrect === probAttempts) grant("prob_sniper");
   if (prev.stats.bluffCaught >= 2) grant("bluff_hunter");
+  if (snapWinThisMatch) grant("snap_master");
   if (riskyWin) grant("calculated_risk");
   if (prev.stats.probCorrect >= 15) grant("sample_master");
 

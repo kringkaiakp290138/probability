@@ -1,177 +1,183 @@
-import { computeLiveProbability, parseProbabilityInput } from "../engine/prob-engine.js";
+import { generateQuickLockChoices, parseProbabilityInput } from "../engine/prob-engine.js";
+import { AVATAR_SVG } from "./svg-assets.js";
+import { sfx } from "./sfx-engine.js";
 
-export function openOddsModal(session, onSubmitDecision) {
-  const modal = document.getElementById("odds-modal");
-  const body = document.getElementById("odds-modal-body");
-  if (!modal || !body || !session.roundState) return;
+function esc(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
 
-  const human = session.getHuman();
-  const missionIds = session.roundState.missionIds;
-  const hasShield = human.hand.includes("calc_shield");
+/**
+ * แผงท่าไม้ตายล็อกโอกาสไว (Quick-Lock P(E) Ultimate — 4 ปุ่มกดไว ไม่เหมือนทำข้อสอบ!)
+ */
+export function openQuickLockModal(session, onLockSubmitted) {
+  const backdrop = document.getElementById("quicklock-overlay");
+  const body = document.getElementById("quicklock-body");
+  if (!backdrop || !body || !session.roundState) return;
 
-  const suspects = session.players.filter(
-    (p) => p.uid !== session.humanUid && p.teamId !== human.teamId && session.roundState.publicActions[p.uid]?.hasFaceDownCard
-  );
+  const rs = session.roundState;
+  const { choices, stats } = generateQuickLockChoices(rs.mission, rs.removedIds, rs.useReTarget);
+  const bonusChips = rs.overclockActive ? 4 : 2;
+  let timer = 15;
+  let timerId = null;
 
-  const missionOptions = missionIds
-    .map((mid, idx) => {
-      const m = session.missionsMap.get(mid);
-      const removed = session.roundState.removedByMission[mid] || [];
-      const useRT = Boolean(session.roundState.reTargetedByMission[mid]);
-      const stats = computeLiveProbability(m, removed, useRT);
-      return `<option value="${mid}">ภารกิจ ${idx === 0 ? "A" : "B"}: ${m.title} (+${m.basePoints} แต้ม, n(S)=${stats.nS})</option>`;
-    })
+  const choicesHtml = choices
+    .map(
+      (c, idx) => `
+      <button type="button" class="quick-choice-btn" data-idx="${idx}">
+        <span class="quick-choice-frac">${esc(c.label)}</span>
+        <span class="quick-choice-pct">≈ ${c.percent}%</span>
+      </button>
+    `
+    )
     .join("");
 
-  const suspectOptions = suspects.length
-    ? suspects.map((s) => `<option value="${s.uid}">${s.displayName} — ${session.roundState.publicActions[s.uid].actionLabel}</option>`).join("")
-    : `<option value="">ไม่มีคู่แข่งที่วางการ์ดคว่ำในรอบนี้</option>`;
-
   body.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h2 style="margin:0;color:var(--accent-cyan);">ล็อกเรดาร์ความน่าจะเป็น (Odds Lock)</h2>
-      <button id="btn-close-odds" class="btn btn-outline" style="padding:6px 12px;">ซ่อนชั่วคราว</button>
-    </div>
-    <p style="color:var(--text-muted);font-size:0.9rem;margin:8px 0 14px;">
-      ระบุค่า P(E) = n(E) / n(S) จากสถานะกองการ์ดล่าสุด หากคำนวณถูกต้องรับโบนัสทันที +2 แต้ม และ +20 XP
-    </p>
-
-    <div class="form-group">
-      <label for="odds-mission-select">เลือกภารกิจที่ต้องการคำนวณและปฏิบัติการ</label>
-      <select id="odds-mission-select" class="select">${missionOptions}</select>
-    </div>
-
-    <div class="panel" style="background:var(--bg-card);padding:14px;margin-bottom:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong>ป้อนค่า P(E)</strong>
-        <div style="display:flex;gap:6px;">
-          <button type="button" id="mode-frac" class="btn btn-primary" style="padding:4px 10px;font-size:0.82rem;">เศษส่วน</button>
-          <button type="button" id="mode-dec" class="btn btn-outline" style="padding:4px 10px;font-size:0.82rem;">ทศนิยม / %</button>
-        </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <span class="badge amber">⚡ ท่าไม้ตายล็อกโอกาสไว (QUICK-LOCK)</span>
+        <h2 style="margin:6px 0 0;color:var(--accent-cyan);">P(E) ของโต๊ะนี้เท่ากับเท่าไร?</h2>
       </div>
-
-      <div id="input-frac-wrap" class="fraction-box">
-        <span>P(E) =</span>
-        <input id="odds-num" type="number" min="0" class="input fraction-input" placeholder="n(E)">
-        <span style="font-size:1.3rem;">/</span>
-        <input id="odds-den" type="number" min="1" class="input fraction-input" placeholder="n(S)">
-      </div>
-
-      <div id="input-dec-wrap" class="hidden" style="margin:8px 0;">
-        <input id="odds-dec" type="text" class="input" placeholder="เช่น 0.5, 0.28, 5/18 หรือ 60%">
-      </div>
-      <div id="odds-preview" style="font-size:0.84rem;color:var(--accent-cyan);min-height:20px;"></div>
+      <button id="btn-ql-cancel" class="btn btn-outline" style="padding:6px 12px;">กลับไปดูโต๊ะ</button>
     </div>
 
-    ${hasShield ? `
-      <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:0.9rem;cursor:pointer;">
-        <input id="odds-use-shield" type="checkbox">
-        เปิดใช้การ์ด <strong>เกราะวิเคราะห์ (Calc-Shield)</strong> ในมือ (ป้องกันผลสุ่มพลาด)
-      </label>
-    ` : ""}
-
-    <div class="form-group">
-      <label for="odds-suspect-select">หากเลือก "จับโกหก (Expose)" — เลือกคู่แข่งที่สงสัยว่าวางกับดัก:</label>
-      <select id="odds-suspect-select" class="select" ${suspects.length ? "" : "disabled"}>${suspectOptions}</select>
+    <div class="vault-target ${rs.useReTarget ? "retargeted" : ""}" style="margin-top:10px;font-size:0.9rem;">
+      <strong>${esc(rs.mission.title)}</strong> (n(S) = ${stats.nS}) —
+      ${esc(rs.useReTarget ? rs.mission.reTargetLabel : rs.mission.eventConditionLabel)}
     </div>
 
-    <div id="odds-error" style="color:var(--accent-crimson);font-size:0.88rem;min-height:20px;"></div>
+    <div class="charge-bar"><div class="charge-bar-fill" id="ql-bar-fill" style="width:100%;"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-muted);">
+      <span>กดถูกต้องรับโบนัสทันที <strong style="color:#fde047;">+${bonusChips} ชิป + 25 XP</strong></span>
+      <span id="ql-timer-text">⏱️ ${timer} วิ</span>
+    </div>
 
-    <div class="decision-actions">
-      <button type="button" id="btn-act-raid" class="btn btn-primary">บุกเจาะระบบ (Raid)</button>
-      <button type="button" id="btn-act-expose" class="btn btn-crimson" ${suspects.length ? "" : "disabled"}>จับโกหก (Expose)</button>
-      <button type="button" id="btn-act-retreat" class="btn btn-outline">ถอย + จั่วการ์ด</button>
+    <div class="quick-lock-grid" id="ql-buttons-wrap">
+      ${choicesHtml}
+    </div>
+
+    <div style="margin-top:14px;border-top:1px solid var(--border-subtle);padding-top:10px;">
+      <button type="button" id="btn-toggle-manual" class="btn btn-outline" style="padding:6px 12px;font-size:0.8rem;">
+        ⌨️ สลับเป็นโหมดพิมพ์เศษส่วน/ทศนิยมเอง
+      </button>
+      <div id="ql-manual-box" class="hidden" style="display:flex;gap:8px;margin-top:8px;">
+        <input id="ql-manual-input" class="input" placeholder="เช่น 5/18 หรือ 0.28 หรือ 50%">
+        <button type="button" id="btn-ql-manual-go" class="btn btn-primary">ล็อก!</button>
+      </div>
+      <div id="ql-manual-err" style="color:var(--accent-crimson);font-size:0.82rem;margin-top:4px;"></div>
     </div>
   `;
 
-  modal.classList.remove("hidden");
+  backdrop.classList.remove("hidden");
 
-  let inputMode = "frac";
-  const fracWrap = document.getElementById("input-frac-wrap");
-  const decWrap = document.getElementById("input-dec-wrap");
-  const modeFracBtn = document.getElementById("mode-frac");
-  const modeDecBtn = document.getElementById("mode-dec");
-  const numEl = document.getElementById("odds-num");
-  const denEl = document.getElementById("odds-den");
-  const decEl = document.getElementById("odds-dec");
-  const previewEl = document.getElementById("odds-preview");
-  const errorEl = document.getElementById("odds-error");
-
-  const getRawInput = () => {
-    if (inputMode === "frac") {
-      const n = numEl.value.trim();
-      const d = denEl.value.trim();
-      if (!n && !d) return "";
-      return `${n}/${d}`;
-    }
-    return decEl.value.trim();
+  const cleanup = () => {
+    if (timerId) clearInterval(timerId);
+    backdrop.classList.add("hidden");
   };
 
-  const updatePreview = () => {
-    const raw = getRawInput();
-    if (!raw) {
-      previewEl.textContent = "";
+  timerId = setInterval(() => {
+    timer -= 1;
+    const fill = document.getElementById("ql-bar-fill");
+    const txt = document.getElementById("ql-timer-text");
+    if (fill) fill.style.width = `${Math.max(0, (timer / 15) * 100)}%`;
+    if (txt) txt.textContent = `⏱️ ${timer} วิ`;
+    if (timer <= 0) {
+      cleanup();
+      sfx.lockFail();
+      onLockSubmitted({ probInput: "หมดเวลา", selectedChoiceIsCorrect: false });
+    }
+  }, 1000);
+
+  document.getElementById("btn-ql-cancel").onclick = () => {
+    sfx.click();
+    cleanup();
+  };
+
+  body.querySelectorAll(".quick-choice-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const choice = choices[Number(btn.dataset.idx)];
+      cleanup();
+      if (choice.isCorrect) sfx.lockSuccess();
+      else sfx.lockFail();
+      onLockSubmitted({
+        probInput: choice.label,
+        selectedChoiceIsCorrect: choice.isCorrect
+      });
+    });
+  });
+
+  document.getElementById("btn-toggle-manual").onclick = () => {
+    document.getElementById("ql-manual-box").classList.toggle("hidden");
+  };
+
+  document.getElementById("btn-ql-manual-go").onclick = () => {
+    const raw = document.getElementById("ql-manual-input").value.trim();
+    const parsed = parseProbabilityInput(raw);
+    if (!parsed.valid) {
+      document.getElementById("ql-manual-err").textContent = parsed.error;
       return;
     }
-    const parsed = parseProbabilityInput(raw);
-    if (parsed.valid) {
-      previewEl.textContent = `ค่าที่ป้อน: ${parsed.normalizedText} ≈ ${parsed.value.toFixed(4)} (${(parsed.value * 100).toFixed(1)}%)`;
-      errorEl.textContent = "";
-    } else {
-      previewEl.textContent = "";
-    }
+    cleanup();
+    onLockSubmitted({ probInput: raw, selectedChoiceIsCorrect: null });
   };
-
-  [numEl, denEl, decEl].forEach((el) => el.addEventListener("input", updatePreview));
-
-  modeFracBtn.onclick = () => {
-    inputMode = "frac";
-    fracWrap.classList.remove("hidden");
-    decWrap.classList.add("hidden");
-    modeFracBtn.className = "btn btn-primary";
-    modeDecBtn.className = "btn btn-outline";
-    updatePreview();
-  };
-
-  modeDecBtn.onclick = () => {
-    inputMode = "dec";
-    decWrap.classList.remove("hidden");
-    fracWrap.classList.add("hidden");
-    modeDecBtn.className = "btn btn-primary";
-    modeFracBtn.className = "btn btn-outline";
-    updatePreview();
-  };
-
-  document.getElementById("btn-close-odds").onclick = () => closeOddsModal();
-
-  const submit = (decision) => {
-    const chosenMissionId = document.getElementById("odds-mission-select").value;
-    const raw = getRawInput();
-    if (decision === "raid") {
-      const parsed = parseProbabilityInput(raw);
-      if (!parsed.valid) {
-        errorEl.textContent = parsed.error || "กรุณาระบุค่า P(E) ก่อนบุกเจาะระบบ";
-        return;
-      }
-    }
-    const exposeTargetUid = document.getElementById("odds-suspect-select").value || null;
-    const useCalcShield = Boolean(document.getElementById("odds-use-shield")?.checked);
-    closeOddsModal();
-    onSubmitDecision({
-      chosenMissionId,
-      decision,
-      probInput: raw,
-      exposeTargetUid,
-      useCalcShield
-    });
-  };
-
-  document.getElementById("btn-act-raid").onclick = () => submit("raid");
-  document.getElementById("btn-act-expose").onclick = () => submit("expose");
-  document.getElementById("btn-act-retreat").onclick = () => submit("retreat");
 }
 
-export function closeOddsModal() {
-  const modal = document.getElementById("odds-modal");
-  if (modal) modal.classList.add("hidden");
+/**
+ * หน้าต่างเลือกคู่แข่งที่จะกด "จับโกหก! (Call Bluff)"
+ */
+export function openBluffPickerModal(session, onPickTarget) {
+  const backdrop = document.getElementById("quicklock-overlay");
+  const body = document.getElementById("quicklock-body");
+  if (!backdrop || !body) return;
+
+  const suspects = session.getSuspectRivals();
+  const rows = suspects
+    .map((p) => {
+      const avatar = AVATAR_SVG[p.avatarKey] || AVATAR_SVG.bluffer;
+      return `
+        <button type="button" class="player-row" data-uid="${p.uid}" style="width:100%;cursor:pointer;text-align:left;color:var(--text-main);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:40px;height:40px;">${avatar}</div>
+            <div>
+              <div style="font-weight:700;">${esc(p.displayName)}</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">
+                ${p.hasFaceDownCard ? "🃏 วางการ์ดคว่ำบนโต๊ะ" : ""} ${p.snapped ? "⚡ กดเกทับ SNAP" : ""}
+              </div>
+            </div>
+          </div>
+          <span class="badge crimson">ชี้เป้าจับโกหก →</span>
+        </button>
+      `;
+    })
+    .join("");
+
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <span class="badge crimson">🚨 CALL BLUFF</span>
+        <h2 style="margin:6px 0 0;">สงสัยว่าใครกำลังบลัฟอยู่?</h2>
+      </div>
+      <button id="btn-bluff-cancel" class="btn btn-outline" style="padding:6px 12px;">ยกเลิก</button>
+    </div>
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:8px 0 14px;">
+      จับโกหกสำเร็จรับทันที <strong style="color:#34d399;">+4 ชิป</strong> (และคู่แข่งโดนหัก -3 ชิป) แต่ถ้าจับผิดตัวเสีย <strong>-2 ชิป</strong>
+    </p>
+    <div>${rows}</div>
+  `;
+
+  backdrop.classList.remove("hidden");
+  document.getElementById("btn-bluff-cancel").onclick = () => {
+    sfx.click();
+    backdrop.classList.add("hidden");
+  };
+
+  body.querySelectorAll("[data-uid]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      sfx.bluffAlert();
+      backdrop.classList.add("hidden");
+      onPickTarget(btn.dataset.uid);
+    });
+  });
 }

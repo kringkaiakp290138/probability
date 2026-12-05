@@ -1,61 +1,65 @@
 import { computeLiveProbability, evaluateProbabilityAnswer, drawRandomOutcome } from "./prob-engine.js";
-import { createBotPlayer, decideBotTactical, decideBotOddsLock } from "./bot-ai.js";
+import { createBotPlayer, decideBotTableAction, reactBotToHumanSnap, decideBotFinalMove, pickBanter } from "./bot-ai.js";
 
 export const GADGET_CATALOG = {
   scan: {
     id: "scan",
-    name: "สแกน (Scan)",
-    phase: "tactical",
-    desc: "ไฮไลต์องค์ประกอบที่เข้าเงื่อนไข E บนกระดาน 2 ชิ้น หรือตรวจสอบร่องรอยคู่แข่ง"
+    name: "สแกนเรดาร์",
+    enName: "SCAN",
+    rarity: "cyan",
+    tag: "ส่องข้อมูล",
+    desc: "ไฮไลต์เป้าหมาย E 2 ชิ้น + ตรวจจับว่าคู่แข่งบลัฟจริงหรือไม่!"
   },
   shift: {
     id: "shift",
-    name: "แทรกแซง (Shift)",
-    phase: "tactical",
-    desc: "คลิกตัดการ์ดรหัส 1 ใบออกจากกองกลางแบบไม่ใส่คืน ค่า n(S) ลดลง 1 ทันที"
+    name: "ตัดไพ่กองกลาง",
+    enName: "SHIFT",
+    rarity: "amber",
+    tag: "เปลี่ยน n(S)",
+    desc: "เผาการ์ดออกจากปริภูมิตัวอย่าง 1 ใบ ทำให้ค่า P(E) เปลี่ยนทันที"
   },
   decoy: {
     id: "decoy",
-    name: "วางกับดัก (Decoy)",
-    phase: "tactical",
-    desc: "วางการ์ดคว่ำเพื่อบลัฟคู่แข่ง หากไม่ถูกจับและภารกิจผ่านได้ +2 แต้ม (ถูกจับเสีย -2)"
-  },
-  expose: {
-    id: "expose",
-    name: "จับโกหก (Expose)",
-    phase: "odds_lock",
-    desc: "ใช้ในเฟส Odds Lock เพื่อชี้เป้าคู่แข่งที่วางการ์ดคว่ำ จับถูกได้ +3 แต้ม (ผิด -1)"
+    name: "การ์ดลวงบลัฟ",
+    enName: "DECOY",
+    rarity: "crimson",
+    tag: "บลัฟ +3 ชิป",
+    desc: "วางไพ่คว่ำหลอกคู่แข่ง! ถ้าไม่โดนจับรับโบนัส +3 ชิป (โดนจับ -3)"
   },
   re_target: {
     id: "re_target",
-    name: "ปรับเป้าหมาย (Re-Target)",
-    phase: "tactical",
-    desc: "เปลี่ยนเงื่อนไขเหตุการณ์ E ของภารกิจที่เลือกเป็นเงื่อนไขสำรอง ทำให้ n(E) เปลี่ยนทันที"
+    name: "พลิกเป้าหมาย",
+    enName: "RE-TARGET",
+    rarity: "indigo",
+    tag: "เปลี่ยน E'",
+    desc: "เปลี่ยนเงื่อนไขเหตุการณ์ E ของโต๊ะเป็น E' หักหลังคู่แข่งที่เพิ่งเกทับ!"
   },
   calc_shield: {
     id: "calc_shield",
-    name: "เกราะวิเคราะห์ (Calc-Shield)",
-    phase: "odds_lock",
-    desc: "เปิดใช้ตอนบุกเจาะระบบ หากคำนวณ P(E) ถูกแต่เปิดผลสุ่มพลาด ได้แต้มปลอบใจ +1"
+    name: "เกราะคำนวณ",
+    enName: "SHIELD",
+    rarity: "emerald",
+    tag: "กันเสียชิป",
+    desc: "ถ้าล็อก P(E) ถูกแต่เปิดผลสุ่มพลาด ไม่เสียเดิมพันแถมได้ +1 ชิป"
+  },
+  overclock: {
+    id: "overclock",
+    name: "โอเวอร์คล็อก",
+    enName: "OVERCLOCK",
+    rarity: "gold",
+    tag: "โบนัส +2 ชิป",
+    desc: "เพิ่มโบนัสท่าไม้ตายล็อกค่า P(E) รอบนี้เป็น +4 ชิป (จากปกติ +2)"
   }
 };
 
-const GADGET_DECK_POOL = [
-  "scan", "scan", "scan", "scan",
-  "shift", "shift", "shift", "shift",
-  "decoy", "decoy", "decoy", "decoy",
-  "expose", "expose", "expose", "expose",
+const DECK_POOL = [
+  "scan", "scan", "scan",
+  "shift", "shift", "shift",
+  "decoy", "decoy", "decoy",
   "re_target", "re_target",
-  "calc_shield", "calc_shield"
+  "calc_shield", "calc_shield",
+  "overclock", "overclock"
 ];
-
-export const PHASES = {
-  reveal: { id: "reveal", label: "เปิดแฟ้มภารกิจ", durationSec: 15 },
-  tactical: { id: "tactical", label: "ปฏิบัติการลับและบลัฟ", durationSec: 45 },
-  odds_lock: { id: "odds_lock", label: "ล็อกเรดาร์ P(E) และตัดสินใจ", durationSec: 40 },
-  resolution: { id: "resolution", label: "เปิดผลสุ่มและวัดใจ", durationSec: 0 },
-  finished: { id: "finished", label: "สรุปปฏิบัติการ", durationSec: 0 }
-};
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -67,38 +71,36 @@ function shuffle(arr) {
 }
 
 export class GameSession {
-  constructor({ mode = "bot", botLevel = "analyst", humanName = "สายลับ 01", studentCode = "", missions = [], oddsLockSec = 40, onStateChange = () => {} }) {
-    this.mode = mode; // 'bot' | 'duel' | 'team' | 'online'
+  constructor({ mode = "bot", botLevel = "analyst", humanName = "สายลับ 01", studentCode = "", missions = [], onStateChange = () => {}, onEvent = () => {} }) {
+    this.mode = mode;
     this.botLevel = botLevel;
     this.roundTotal = 5;
     this.currentRound = 0;
-    this.phase = "reveal";
-    this.timeLeft = 0;
-    this.timerHandle = null;
-    this.oddsLockSec = oddsLockSec;
+    this.stage = "table"; // 'table' | 'showdown' | 'finished'
     this.onStateChange = onStateChange;
+    this.onEvent = onEvent;
 
     this.missions = missions;
     this.missionsMap = new Map(missions.map((m) => [m.id, m]));
     this.usedMissionIds = new Set();
-    this.gadgetDeck = shuffle(GADGET_DECK_POOL);
+    this.deck = shuffle(DECK_POOL);
 
     this.humanUid = "human_player";
     this.players = this._initPlayers(humanName, studentCode);
     this.roundState = null;
     this.roundHistory = [];
     this.teamSignalLog = [];
+    this._timeouts = [];
   }
 
-  _drawGadget() {
-    if (this.gadgetDeck.length === 0) {
-      this.gadgetDeck = shuffle(GADGET_DECK_POOL);
-    }
-    return this.gadgetDeck.pop();
+  _clearTimeouts() {
+    this._timeouts.forEach((t) => clearTimeout(t));
+    this._timeouts = [];
   }
 
-  _dealInitialHand() {
-    return ["scan", "shift", "decoy", this._drawGadget()].slice(0, 3);
+  _drawCard() {
+    if (this.deck.length === 0) this.deck = shuffle(DECK_POOL);
+    return this.deck.pop();
   }
 
   _initPlayers(humanName, studentCode) {
@@ -106,31 +108,35 @@ export class GameSession {
       uid: this.humanUid,
       studentCode,
       displayName: humanName || "สายลับ 01",
+      avatarKey: "human",
       teamId: this.mode === "team" ? "team_alpha" : null,
       role: this.mode === "team" ? "analyst" : "solo",
       isBot: false,
-      botLevel: null,
-      score: 0,
+      isAlly: false,
+      chips: 12,
       hand: ["scan", "shift", "decoy", "re_target"],
-      connected: true,
-      submitted: false
+      hasFaceDownCard: false,
+      isBluffing: false,
+      folded: false,
+      snapped: false,
+      speech: ""
     };
 
     if (this.mode === "duel") {
-      return [human, createBotPlayer(1, this.botLevel, null, "solo")];
+      return [human, createBotPlayer(1, this.botLevel, null, "solo", false)];
     }
     if (this.mode === "team") {
-      const ally = createBotPlayer(1, "analyst", "team_alpha", "scanner");
-      ally.displayName = "คู่หู Scanner-AI";
-      const opp1 = createBotPlayer(2, this.botLevel, "team_beta", "analyst");
-      const opp2 = createBotPlayer(3, "bluffer", "team_beta", "scanner");
-      return [human, ally, opp1, opp2];
+      return [
+        human,
+        createBotPlayer(1, "analyst", "team_alpha", "scanner", true),
+        createBotPlayer(2, this.botLevel, "team_beta", "analyst", false),
+        createBotPlayer(3, "bluffer", "team_beta", "scanner", false)
+      ];
     }
-    // Default solo vs 2 bots
     return [
       human,
-      createBotPlayer(1, this.botLevel, null, "solo"),
-      createBotPlayer(2, this.botLevel === "bluffer" ? "analyst" : "bluffer", null, "solo")
+      createBotPlayer(1, this.botLevel, null, "solo", false),
+      createBotPlayer(2, this.botLevel === "bluffer" ? "analyst" : "bluffer", null, "solo", false)
     ];
   }
 
@@ -138,379 +144,438 @@ export class GameSession {
     return this.players.find((p) => p.uid === this.humanUid);
   }
 
-  _pickRoundMissions() {
-    const available = this.missions.filter((m) => !this.usedMissionIds.has(m.id));
-    const pool = available.length >= 2 ? available : this.missions;
+  _pickMission() {
+    const avail = this.missions.filter((m) => !this.usedMissionIds.has(m.id));
+    const pool = avail.length ? avail : this.missions;
+    // Scale excitement across 5 rounds: R1-R2 Tier 1-2, R3-R4 Tier 2-3, R5 Tier 3
+    let preferred = pool;
+    if (this.currentRound <= 2) preferred = pool.filter((m) => m.tier <= 2);
+    else if (this.currentRound === 5) preferred = pool.filter((m) => m.tier === 3);
+    else preferred = pool.filter((m) => m.tier >= 2);
 
-    // Pair one lower-tier (safer) with one higher-tier (riskier/higher points)
-    const lowTier = pool.filter((m) => m.tier <= 2);
-    const highTier = pool.filter((m) => m.tier >= 2);
-
-    const pickA = lowTier.length
-      ? lowTier[Math.floor(Math.random() * lowTier.length)]
-      : pool[0];
-    const remainingHigh = highTier.filter((m) => m.id !== pickA.id);
-    const pickB = remainingHigh.length
-      ? remainingHigh[Math.floor(Math.random() * remainingHigh.length)]
-      : pool.find((m) => m.id !== pickA.id) || pickA;
-
-    this.usedMissionIds.add(pickA.id);
-    this.usedMissionIds.add(pickB.id);
-    return [pickA.id, pickB.id];
+    const list = preferred.length ? preferred : pool;
+    const picked = list[Math.floor(Math.random() * list.length)];
+    this.usedMissionIds.add(picked.id);
+    return picked;
   }
 
   startNextRound() {
-    this.stopTimer();
+    this._clearTimeouts();
     if (this.currentRound >= this.roundTotal) {
-      this.phase = "finished";
+      this.stage = "finished";
       this.onStateChange(this);
       return;
     }
 
     this.currentRound += 1;
-    const missionIds = this._pickRoundMissions();
+    const mission = this._pickMission();
+    const baseStake = mission.tier === 1 ? 2 : mission.tier === 2 ? 3 : 4;
 
     this.players.forEach((p) => {
-      p.submitted = false;
+      p.hasFaceDownCard = false;
+      p.isBluffing = false;
+      p.folded = false;
+      p.snapped = false;
+      if (!p.isBot && p.hand.length < 4) {
+        p.hand.push(this._drawCard());
+      }
+      if (p.isBot && p.hand.length < 3) {
+        p.hand.push(this._drawCard());
+      }
     });
 
     this.roundState = {
       roundNum: this.currentRound,
-      missionIds,
-      removedByMission: { [missionIds[0]]: [], [missionIds[1]]: [] },
-      reTargetedByMission: { [missionIds[0]]: false, [missionIds[1]]: false },
-      scannedHintsByMission: { [missionIds[0]]: [], [missionIds[1]]: [] },
-      publicActions: {},
-      secretBluffs: {},
-      humanTacticalUsed: false,
-      humanSubmission: null
+      mission,
+      baseStake,
+      stakeMultiplier: 1, // 1, 2 (SNAP), 4 (DOUBLE SNAP)
+      snappedByHuman: false,
+      snappedByBot: false,
+      removedIds: [],
+      useReTarget: false,
+      scannedItemIds: [],
+      scannedBluffInfo: null, // { uid, isBluff }
+      humanCardPlayed: false,
+      shieldActive: false,
+      overclockActive: false,
+      tableFeed: [`เปิดตู้เซฟรอบที่ ${this.currentRound}: ${mission.title} (เดิมพันเริ่มต้น ${baseStake} ชิป)`]
     };
 
-    this._enterPhase("reveal");
-  }
-
-  _enterPhase(phaseId) {
-    this.stopTimer();
-    this.phase = phaseId;
-    const baseSec = phaseId === "odds_lock" ? this.oddsLockSec : (PHASES[phaseId]?.durationSec || 0);
-    this.timeLeft = baseSec;
-
-    if (phaseId === "tactical") {
-      this._runBotTacticalTurn();
-    }
-
+    this.stage = "table";
     this.onStateChange(this);
-
-    if (baseSec > 0) {
-      this.timerHandle = setInterval(() => {
-        this.timeLeft -= 1;
-        if (this.timeLeft <= 0) {
-          this.advancePhase();
-        } else {
-          this.onStateChange(this);
-        }
-      }, 1000);
-    }
+    this._scheduleBotTableActions();
   }
 
-  stopTimer() {
-    if (this.timerHandle) {
-      clearInterval(this.timerHandle);
-      this.timerHandle = null;
-    }
+  getCurrentStake() {
+    if (!this.roundState) return 2;
+    return this.roundState.baseStake * this.roundState.stakeMultiplier;
   }
 
-  advancePhase() {
-    if (this.phase === "reveal") {
-      this._enterPhase("tactical");
-    } else if (this.phase === "tactical") {
-      this._enterPhase("odds_lock");
-    } else if (this.phase === "odds_lock") {
-      // Auto-retreat if human did not submit before timeout
-      if (!this.roundState.humanSubmission) {
-        this.submitHumanOddsLock({
-          chosenMissionId: this.roundState.missionIds[0],
-          decision: "retreat",
-          probInput: "",
-          exposeTargetUid: null,
-          useCalcShield: false
-        });
-      }
-    }
+  _pushFeed(text) {
+    if (!this.roundState) return;
+    this.roundState.tableFeed.unshift(text);
+    this.roundState.tableFeed = this.roundState.tableFeed.slice(0, 5);
   }
 
-  _runBotTacticalTurn() {
+  _scheduleBotTableActions() {
     const bots = this.players.filter((p) => p.isBot);
-    for (const bot of bots) {
-      const act = decideBotTactical(bot, this.roundState, this.missionsMap);
-      if (!act.gadget) continue;
+    bots.forEach((bot, idx) => {
+      const handle = setTimeout(() => {
+        if (this.stage !== "table" || !this.roundState) return;
+        const act = decideBotTableAction(bot, this.roundState, this.roundState.mission);
 
-      // Consume gadget from bot hand
-      const idx = bot.hand.indexOf(act.gadget);
-      if (idx >= 0) bot.hand.splice(idx, 1);
-
-      if (act.gadget === "shift" && act.targetMissionId && act.targetItemId) {
-        this.roundState.removedByMission[act.targetMissionId].push(act.targetItemId);
-        this.roundState.publicActions[bot.uid] = {
-          hasFaceDownCard: false,
-          actionLabel: `ใช้แทรกแซงตัดรหัสออกจากภารกิจ ${this.missionsMap.get(act.targetMissionId)?.title}`
-        };
-      } else if (act.gadget === "decoy") {
-        this.roundState.secretBluffs[bot.uid] = true;
-        this.roundState.publicActions[bot.uid] = {
-          hasFaceDownCard: true,
-          actionLabel: `วางการ์ดคว่ำ: "${act.bluffClaim}"`
-        };
-      } else if (act.gadget === "scan") {
-        this.roundState.publicActions[bot.uid] = {
-          hasFaceDownCard: true,
-          actionLabel: `วางการ์ดคว่ำ: "${act.bluffClaim}"`
-        };
-        // If ally scanner in Team mode, share 1 hint with human!
-        if (this.mode === "team" && bot.teamId === "team_alpha") {
-          this.applyScanHint(act.targetMissionId, 1);
-          this.sendTeamSignal(bot.displayName, "สแกนข้อมูลให้แล้ว! ดูไฮไลต์สีเขียวบนกระดาน");
+        if (act.gadget && bot.hand.includes(act.gadget)) {
+          bot.hand.splice(bot.hand.indexOf(act.gadget), 1);
         }
-      }
-    }
+
+        if (act.gadget === "decoy") {
+          bot.hasFaceDownCard = true;
+          bot.isBluffing = true;
+          this._pushFeed(`🃏 ${bot.displayName} วางการ์ดคว่ำบนโต๊ะ!`);
+          this.onEvent("bot_card", { bot, gadget: "decoy" });
+        } else if (act.gadget === "shift" && act.removedItemId) {
+          if (!this.roundState.removedIds.includes(act.removedItemId)) {
+            this.roundState.removedIds.push(act.removedItemId);
+            this._pushFeed(`🔥 ${bot.displayName} ใช้ Shift ตัดไพ่ออกจากกอง 1 ใบ!`);
+            this.onEvent("bot_shift", { bot });
+          }
+        } else if (act.gadget === "scan") {
+          bot.hasFaceDownCard = !bot.isAlly;
+          if (bot.isAlly) {
+            this._applyScanHints(1);
+            this.sendTeamSignal(bot.displayName, act.speech);
+          } else {
+            this._pushFeed(`📡 ${bot.displayName} วางการ์ดคว่ำ (อ้างว่าสแกนข้อมูล)`);
+          }
+          this.onEvent("bot_card", { bot, gadget: "scan" });
+        }
+
+        if (act.wantsSnap && !this.roundState.snappedByBot && !bot.isAlly) {
+          this.roundState.snappedByBot = true;
+          bot.snapped = true;
+          this.roundState.stakeMultiplier = Math.min(4, this.roundState.stakeMultiplier * 2);
+          this._pushFeed(`⚡ ${bot.displayName} กดเกทับ SNAP x2! เดิมพันพุ่งเป็น ${this.getCurrentStake()} ชิป!`);
+          this.onEvent("bot_snap", { bot, stake: this.getCurrentStake() });
+        }
+
+        if (act.speech) {
+          bot.speech = act.speech;
+        }
+        this.onStateChange(this);
+      }, 650 + idx * 750);
+      this._timeouts.push(handle);
+    });
   }
 
-  applyScanHint(missionId, count = 2) {
-    const m = this.missionsMap.get(missionId);
-    if (!m) return;
-    const removed = this.roundState.removedByMission[missionId] || [];
-    const useRT = Boolean(this.roundState.reTargetedByMission[missionId]);
-    const stats = computeLiveProbability(m, removed, useRT);
-    const existing = new Set(this.roundState.scannedHintsByMission[missionId] || []);
-    const candidates = stats.eventItems.filter((x) => !existing.has(x.id));
-    for (const item of candidates.slice(0, count)) {
-      existing.add(item.id);
+  _applyScanHints(count = 2) {
+    const stats = computeLiveProbability(
+      this.roundState.mission,
+      this.roundState.removedIds,
+      this.roundState.useReTarget
+    );
+    const set = new Set(this.roundState.scannedItemIds);
+    for (const item of stats.eventItems) {
+      if (set.size >= count + this.roundState.scannedItemIds.length) break;
+      if (!set.has(item.id)) set.add(item.id);
     }
-    this.roundState.scannedHintsByMission[missionId] = Array.from(existing);
+    this.roundState.scannedItemIds = Array.from(set);
   }
 
-  playHumanTacticalGadget({ gadgetId, missionId = null, itemId = null, bluffClaim = "" }) {
-    if (this.phase !== "tactical" || this.roundState.humanTacticalUsed) {
-      return { ok: false, message: "สามารถใช้การ์ดอุปกรณ์ได้ 1 ใบในเฟสปฏิบัติการลับเท่านั้น" };
+  playHumanCard(gadgetId, { itemId = null } = {}) {
+    if (this.stage !== "table" || !this.roundState) {
+      return { ok: false, message: "ไม่สามารถใช้การ์ดได้ในขณะนี้" };
+    }
+    if (this.roundState.humanCardPlayed) {
+      return { ok: false, message: "รอบนี้เล่นการ์ดไปแล้ว 1 ใบ (กดเกทับ SNAP หรือตัดสินใจสู้ได้เลย!)" };
     }
     const human = this.getHuman();
     const idx = human.hand.indexOf(gadgetId);
-    if (idx < 0) return { ok: false, message: "ไม่มีการ์ดนี้ในมือ" };
+    if (idx < 0) return { ok: false, message: "ไม่มีการ์ดใบนี้ในมือ" };
+
+    const m = this.roundState.mission;
 
     if (gadgetId === "shift") {
-      const m = this.missionsMap.get(missionId);
-      if (!m || !m.shiftable) {
-        return { ok: false, message: "ภารกิจนี้เป็นอุปกรณ์สุ่มคงที่ ไม่สามารถตัดสมาชิกออกได้ (เลือกภารกิจกองการ์ด/ชิปแทน)" };
+      if (!m.shiftable) {
+        return { ok: false, message: "ภารกิจลูกเต๋า/เหรียญเป็นอุปกรณ์คงที่ ตัดไพ่ไม่ได้ (เก็บ Shift ไว้ใช้รอบกองการ์ด/ชิปนะ!)" };
       }
-      if (!itemId) return { ok: false, message: "กรุณาคลิกเลือกการ์ด 1 ใบในตารางปริภูมิตัวอย่างที่ต้องการตัดออก" };
-      if (!this.roundState.removedByMission[missionId].includes(itemId)) {
-        this.roundState.removedByMission[missionId].push(itemId);
+      if (!itemId) {
+        return { ok: false, needsShiftPick: true, message: "แตะเลือกการ์ด 1 ใบในปริภูมิตัวอย่างเพื่อเผาทิ้ง!" };
       }
-      this.roundState.publicActions[human.uid] = {
-        hasFaceDownCard: false,
-        actionLabel: `ใช้แทรกแซงตัดรหัสออกจากภารกิจ ${m.title}`
-      };
+      if (!this.roundState.removedIds.includes(itemId)) {
+        this.roundState.removedIds.push(itemId);
+      }
+      this._pushFeed(`🔥 คุณใช้ Shift เผาการ์ดทิ้ง 1 ใบ! n(S) ลดลงแล้ว`);
     } else if (gadgetId === "scan") {
-      const targetId = missionId || this.roundState.missionIds[0];
-      this.applyScanHint(targetId, 2);
-      this.roundState.publicActions[human.uid] = {
-        hasFaceDownCard: true,
-        actionLabel: "วางการ์ดคว่ำ (สแกนข้อมูลลับ)"
-      };
+      this._applyScanHints(2);
+      // Also reveal if any suspect rival is bluffing!
+      const suspect = this.players.find((p) => p.isBot && !p.isAlly && p.hasFaceDownCard);
+      if (suspect) {
+        this.roundState.scannedBluffInfo = {
+          uid: suspect.uid,
+          name: suspect.displayName,
+          isBluff: suspect.isBluffing
+        };
+      }
+      this._pushFeed(
+        suspect
+          ? `📡 สแกนสำเร็จ! พบข้อมูล ${suspect.displayName}: ${suspect.isBluffing ? "🚨 กำลังบลัฟอยู่!" : "✅ ไม่ใช่การ์ดลวง"}`
+          : "📡 สแกนสำเร็จ! ไฮไลต์สมาชิกเหตุการณ์ E บนกระดานแล้ว"
+      );
     } else if (gadgetId === "decoy") {
-      this.roundState.secretBluffs[human.uid] = true;
-      this.roundState.publicActions[human.uid] = {
-        hasFaceDownCard: true,
-        actionLabel: `วางการ์ดคว่ำ: "${bluffClaim || "ข้อมูลรอบนี้ชัวร์มาก!"}"`
-      };
+      human.hasFaceDownCard = true;
+      human.isBluffing = true;
+      human.speech = "วางการ์ดลับไว้แล้ว... กล้าจับโกหกไหมล่ะ?";
+      this._pushFeed("🃏 คุณวางการ์ดลวง (Decoy) คว่ำไว้บนโต๊ะ!");
     } else if (gadgetId === "re_target") {
-      const targetId = missionId || this.roundState.missionIds[0];
-      this.roundState.reTargetedByMission[targetId] = true;
-      this.roundState.publicActions[human.uid] = {
-        hasFaceDownCard: false,
-        actionLabel: `ใช้ Re-Target เปลี่ยนเงื่อนไข E ของภารกิจ ${this.missionsMap.get(targetId)?.title}`
-      };
-    } else {
-      return { ok: false, message: "การ์ดนี้ใช้ในเฟส Odds Lock" };
+      this.roundState.useReTarget = !this.roundState.useReTarget;
+      this._pushFeed(`🎯 คุณใช้ Re-Target พลิกเงื่อนไขเป็น: ${this.roundState.mission.reTargetLabel}`);
+    } else if (gadgetId === "calc_shield") {
+      this.roundState.shieldActive = true;
+      this._pushFeed("🛡️ เปิดใช้งานเกราะคำนวณ! กันเสียชิปหากล็อก P(E) ถูก");
+    } else if (gadgetId === "overclock") {
+      this.roundState.overclockActive = true;
+      this._pushFeed("⚡ โอเวอร์คล็อกทำงาน! โบนัสล็อก P(E) เพิ่มเป็น +4 ชิป");
     }
 
     human.hand.splice(idx, 1);
-    this.roundState.humanTacticalUsed = true;
+    this.roundState.humanCardPlayed = true;
+    this.onEvent("human_card", { gadgetId });
     this.onStateChange(this);
-    return { ok: true, message: `ใช้งานการ์ด ${GADGET_CATALOG[gadgetId].name} สำเร็จ` };
+    return { ok: true, message: `เล่นการ์ด ${GADGET_CATALOG[gadgetId].name} แล้ว!` };
+  }
+
+  triggerHumanSnap() {
+    if (this.stage !== "table" || !this.roundState || this.roundState.snappedByHuman) {
+      return { ok: false, message: "คุณเกทับรอบนี้ไปแล้ว!" };
+    }
+    this.roundState.snappedByHuman = true;
+    const human = this.getHuman();
+    human.snapped = true;
+    this.roundState.stakeMultiplier = Math.min(4, this.roundState.stakeMultiplier * 2);
+
+    const stats = computeLiveProbability(
+      this.roundState.mission,
+      this.roundState.removedIds,
+      this.roundState.useReTarget
+    );
+
+    this._pushFeed(`⚡ คุณกด SNAP x2! เดิมพันรอบนี้พุ่งเป็น ${this.getCurrentStake()} ชิป!`);
+    this.onEvent("human_snap", { stake: this.getCurrentStake() });
+
+    // Bots react dynamically!
+    this.players.forEach((p) => {
+      if (p.isBot) {
+        const react = reactBotToHumanSnap(p, stats);
+        p.speech = react.speech;
+        if (react.fold) {
+          p.folded = true;
+          this._pushFeed(`🏳️ ${p.displayName} ยอมหมอบเพราะแรงกดดันจาก SNAP!`);
+        }
+      }
+    });
+
+    this.onStateChange(this);
+    return { ok: true, stake: this.getCurrentStake() };
   }
 
   sendTeamSignal(senderName, text) {
     this.teamSignalLog.unshift({
-      round: this.currentRound,
       sender: senderName,
       text,
       ts: new Date().toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" })
     });
-    this.teamSignalLog = this.teamSignalLog.slice(0, 6);
+    this.teamSignalLog = this.teamSignalLog.slice(0, 4);
     this.onStateChange(this);
   }
 
-  submitHumanOddsLock({ chosenMissionId, decision, probInput, exposeTargetUid = null, useCalcShield = false }) {
-    if (this.phase !== "odds_lock") return null;
-    this.stopTimer();
-
-    const human = this.getHuman();
-    const mission = this.missionsMap.get(chosenMissionId) || this.missionsMap.get(this.roundState.missionIds[0]);
-    const removed = this.roundState.removedByMission[mission.id] || [];
-    const useRT = Boolean(this.roundState.reTargetedByMission[mission.id]);
-    const expectedStats = computeLiveProbability(mission, removed, useRT);
-
-    let evalRes = { valid: false, isCorrect: false, normalizedInput: probInput || "-" };
-    if (decision === "raid" || (probInput && String(probInput).trim().length > 0)) {
-      evalRes = evaluateProbabilityAnswer(probInput, expectedStats, 0.01);
-    }
-
-    // Consume Calc-Shield if used
-    let shieldActive = false;
-    if (useCalcShield && human.hand.includes("calc_shield")) {
-      human.hand.splice(human.hand.indexOf("calc_shield"), 1);
-      shieldActive = true;
-    }
-    if (decision === "expose" && human.hand.includes("expose")) {
-      human.hand.splice(human.hand.indexOf("expose"), 1);
-    }
-
-    this.roundState.humanSubmission = {
-      chosenMissionId: mission.id,
-      decision,
-      probInput: evalRes.normalizedInput || probInput || "-",
-      probChecked: decision === "raid" || evalRes.valid,
-      isProbCorrect: Boolean(evalRes.isCorrect),
-      exposeTargetUid,
-      shieldActive
-    };
-
-    return this._resolveRound();
+  getSuspectRivals() {
+    return this.players.filter((p) => p.isBot && !p.isAlly && !p.folded && (p.hasFaceDownCard || p.snapped));
   }
 
-  _resolveRound() {
-    // 1. Perform random experiment for each mission on board
-    const outcomesByMission = {};
-    for (const mid of this.roundState.missionIds) {
-      const m = this.missionsMap.get(mid);
-      const removed = this.roundState.removedByMission[mid] || [];
-      const useRT = Boolean(this.roundState.reTargetedByMission[mid]);
-      outcomesByMission[mid] = drawRandomOutcome(m, removed, useRT);
-    }
+  /**
+   * ตัดสินใจจบตา (raid / expose / fold) และคำนวณผล Showdown
+   */
+  resolveHumanDecision({ decision, probInput = "", selectedChoiceIsCorrect = null, exposeTargetUid = null }) {
+    if (this.stage !== "table" || !this.roundState) return null;
+    this._clearTimeouts();
 
-    // 2. Collect submissions for all players (human + bots)
-    const submissions = { [this.humanUid]: this.roundState.humanSubmission };
-    for (const p of this.players) {
-      if (p.isBot) {
-        submissions[p.uid] = decideBotOddsLock(
-          p,
-          this.roundState,
-          this.missionsMap,
-          this.players,
-          this.roundState.publicActions
-        );
+    const human = this.getHuman();
+    const rs = this.roundState;
+    const stake = this.getCurrentStake();
+    const outcome = drawRandomOutcome(rs.mission, rs.removedIds, rs.useReTarget);
+    const stats = outcome.stats;
+
+    let probChecked = false;
+    let isProbCorrect = false;
+    let normalizedProbInput = probInput || "-";
+
+    if (decision === "raid") {
+      probChecked = true;
+      if (typeof selectedChoiceIsCorrect === "boolean") {
+        isProbCorrect = selectedChoiceIsCorrect;
+      } else {
+        const evalRes = evaluateProbabilityAnswer(probInput, stats, 0.01);
+        isProbCorrect = evalRes.isCorrect;
+        normalizedProbInput = evalRes.normalizedInput || probInput || "-";
       }
     }
 
-    // 3. Track who got exposed
     const caughtBluffers = new Set();
-    const roundSummaries = [];
+    const summaries = [];
 
-    for (const p of this.players) {
-      const sub = submissions[p.uid];
-      const mission = this.missionsMap.get(sub.chosenMissionId);
-      const outcome = outcomesByMission[sub.chosenMissionId];
-      let delta = 0;
-      const notes = [];
-      let exposeSuccess = false;
-      let missionSuccess = false;
+    // 1. Evaluate Human
+    let hDelta = 0;
+    const hNotes = [];
+    let hExposeSuccess = false;
+    let hMissionSuccess = false;
 
-      // Instant accuracy bonus (+2 pts) whenever P(E) is correctly computed
-      if (sub.isProbCorrect) {
-        delta += 2;
-        notes.push("คำนวณ P(E) ถูกต้อง (+2)");
+    if (decision === "raid") {
+      if (isProbCorrect) {
+        const bonus = rs.overclockActive ? 4 : 2;
+        hDelta += bonus;
+        hNotes.push(`⚡ ล็อก P(E) เป๊ะ! (+${bonus} ชิป)`);
+      } else {
+        hNotes.push(`ล็อก P(E) คลาดเคลื่อน (เฉลย ${stats.fraction})`);
       }
 
-      if (sub.decision === "raid") {
-        missionSuccess = outcome.isSuccess;
-        if (missionSuccess) {
-          delta += mission.basePoints;
-          notes.push(`บุกเจาะระบบสำเร็จ (+${mission.basePoints})`);
-        } else if (sub.shieldActive && sub.isProbCorrect) {
-          delta += 1;
-          notes.push("ผลสุ่มพลาดแต่เกราะวิเคราะห์ทำงาน (+1)");
+      hMissionSuccess = outcome.isSuccess;
+      if (hMissionSuccess) {
+        hDelta += stake;
+        hNotes.push(`🎯 เจาะระบบสำเร็จ! (+${stake} ชิป)`);
+      } else if (rs.shieldActive && isProbCorrect) {
+        hDelta += 1;
+        hNotes.push(`🛡️ เกราะคำนวณกันเสียเดิมพัน (+1 ชิป)`);
+      } else {
+        hDelta -= Math.ceil(stake / 2);
+        hNotes.push(`💥 ผลสุ่มพลาดเป้า (-${Math.ceil(stake / 2)} ชิป)`);
+      }
+    } else if (decision === "expose") {
+      const target = this.players.find((p) => p.uid === exposeTargetUid);
+      if (target && target.isBluffing) {
+        const steal = 4;
+        hDelta += steal;
+        hExposeSuccess = true;
+        caughtBluffers.add(target.uid);
+        target.speech = pickBanter("caughtBluffing");
+        hNotes.push(`🚨 จับโกหก ${target.displayName} คาหนังคาเขา! (+${steal} ชิป)`);
+      } else {
+        hDelta -= 2;
+        hNotes.push(`❌ จับผิดตัว! ${target ? target.displayName : "คู่แข่ง"} ไม่ได้บลัฟ (-2 ชิป)`);
+      }
+    } else {
+      // Fold & Draw 2 cards
+      human.folded = true;
+      hDelta -= 1;
+      const c1 = this._drawCard();
+      const c2 = this._drawCard();
+      human.hand.push(c1, c2);
+      hNotes.push(`🛡️ หมอบหนีเดิมพัน (-1 ชิป) จั่วไพ่เพิ่ม 2 ใบ`);
+    }
+
+    summaries.push({
+      uid: human.uid,
+      displayName: human.displayName,
+      avatarKey: human.avatarKey,
+      isBot: false,
+      mission: rs.mission,
+      decision,
+      probInput: normalizedProbInput,
+      probChecked,
+      isProbCorrect,
+      expectedStats: stats,
+      drawnItem: outcome.drawnItem,
+      missionSuccess: hMissionSuccess,
+      exposeSuccess: hExposeSuccess,
+      delta: hDelta,
+      notes: hNotes
+    });
+
+    // 2. Evaluate Bots
+    for (const bot of this.players.filter((p) => p.isBot)) {
+      const move = decideBotFinalMove(bot, stats, human.hasFaceDownCard);
+      let bDelta = 0;
+      const bNotes = [];
+
+      if (move.decision === "fold") {
+        bDelta -= 1;
+        bNotes.push("หมอบเก็บชิป (-1)");
+      } else if (move.decision === "call_bluff_human") {
+        if (human.isBluffing) {
+          bDelta += 3;
+          caughtBluffers.add(human.uid);
+          bNotes.push("จับโกหกคุณได้! (+3)");
         } else {
-          notes.push("ผลสุ่มไม่ตรงเงื่อนไข E (+0)");
-        }
-      } else if (sub.decision === "expose") {
-        const targetUid = sub.exposeTargetUid;
-        if (targetUid && this.roundState.secretBluffs[targetUid]) {
-          delta += 3;
-          exposeSuccess = true;
-          caughtBluffers.add(targetUid);
-          notes.push("จับโกหกสำเร็จ! (+3)");
-        } else {
-          delta -= 1;
-          notes.push("จับโกหกพลาด (-1)");
+          bDelta -= 2;
+          bNotes.push("ทายบลัฟคุณพลาด (-2)");
         }
       } else {
-        // Retreat: draw 1 gadget card
-        const newCard = this._drawGadget();
-        p.hand.push(newCard);
-        notes.push(`ถอยตั้งหลัก จั่วการ์ด ${GADGET_CATALOG[newCard].name}`);
+        if (move.isProbCorrect) {
+          bDelta += 2;
+          bNotes.push("คำนวณ P(E) ถูก (+2)");
+        }
+        if (outcome.isSuccess) {
+          bDelta += stake;
+          bNotes.push(`เจาะสำเร็จ (+${stake})`);
+          if (!caughtBluffers.has(bot.uid)) bot.speech = pickBanter("winRoll");
+        } else {
+          bDelta -= Math.ceil(stake / 2);
+          bNotes.push(`ผลสุ่มพลาด (-${Math.ceil(stake / 2)})`);
+          if (!caughtBluffers.has(bot.uid)) bot.speech = pickBanter("loseRoll");
+        }
       }
 
-      roundSummaries.push({
-        uid: p.uid,
-        displayName: p.displayName,
-        isBot: p.isBot,
-        mission,
-        decision: sub.decision,
-        probInput: sub.probInput,
-        probChecked: sub.probChecked,
-        isProbCorrect: sub.isProbCorrect,
-        expectedStats: outcome.stats,
+      summaries.push({
+        uid: bot.uid,
+        displayName: bot.displayName,
+        avatarKey: bot.avatarKey,
+        isBot: true,
+        mission: rs.mission,
+        decision: move.decision,
+        isProbCorrect: move.isProbCorrect,
+        expectedStats: stats,
         drawnItem: outcome.drawnItem,
-        missionSuccess,
-        exposeSuccess,
-        delta,
-        notes
+        missionSuccess: move.decision === "raid" && outcome.isSuccess,
+        exposeSuccess: move.decision === "call_bluff_human" && human.isBluffing,
+        delta: bDelta,
+        notes: bNotes
       });
     }
 
-    // 4. Resolve Decoy bluff bonuses / penalties
-    for (const summary of roundSummaries) {
-      if (this.roundState.secretBluffs[summary.uid]) {
-        if (caughtBluffers.has(summary.uid)) {
-          summary.delta -= 2;
-          summary.notes.push("ถูกเปิดโปงการ์ดกับดัก (-2)");
-        } else if (summary.missionSuccess) {
-          summary.delta += 2;
-          summary.notes.push("บลัฟเนียนไม่ถูกจับ (+2)");
+    // 3. Apply Decoy bluff bonuses / penalties & update chip stacks
+    for (const sum of summaries) {
+      const pObj = this.players.find((x) => x.uid === sum.uid);
+      if (pObj.isBluffing) {
+        if (caughtBluffers.has(pObj.uid)) {
+          sum.delta -= 3;
+          sum.notes.push("โดนเปิดโปงการ์ดลวง (-3 ชิป)");
+        } else if (!pObj.folded) {
+          sum.delta += 3;
+          sum.notes.push("บลัฟเนียนไม่มีใครจับ (+3 ชิป)");
         }
       }
-      const playerObj = this.players.find((x) => x.uid === summary.uid);
-      playerObj.score = Math.max(0, playerObj.score + summary.delta);
+      pObj.chips = Math.max(0, pObj.chips + sum.delta);
+      pObj.score = pObj.chips; // compatibility alias
     }
 
-    const humanResult = roundSummaries.find((s) => s.uid === this.humanUid);
-    const roundRecord = {
+    const humanResult = summaries.find((s) => s.uid === this.humanUid);
+    const record = {
       roundNum: this.currentRound,
-      outcomesByMission,
-      reTargetedByMission: { ...this.roundState.reTargetedByMission },
-      removedByMission: JSON.parse(JSON.stringify(this.roundState.removedByMission)),
-      summaries: roundSummaries,
+      mission: rs.mission,
+      stake,
+      stakeMultiplier: rs.stakeMultiplier,
+      useReTarget: rs.useReTarget,
+      removedIds: [...rs.removedIds],
+      outcome,
+      summaries,
       humanResult
     };
-    this.roundHistory.push(roundRecord);
-
-    this.phase = "resolution";
+    this.roundHistory.push(record);
+    this.stage = "showdown";
     this.onStateChange(this);
-    return roundRecord;
+    return record;
   }
 
   getStandings() {
-    return [...this.players].sort((a, b) => b.score - a.score);
+    return [...this.players].sort((a, b) => b.chips - a.chips);
   }
 }

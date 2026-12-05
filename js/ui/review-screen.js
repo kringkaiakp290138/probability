@@ -1,4 +1,6 @@
-function escapeHtml(str) {
+import { AVATAR_SVG } from "./svg-assets.js";
+
+function esc(str) {
   return String(str ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -13,7 +15,6 @@ export function renderReviewScreen(container, session, gamificationResult, onPla
     (r) => r.humanResult && r.humanResult.probChecked && !r.humanResult.isProbCorrect
   );
 
-  // Best strategic round (highest points earned)
   const bestRound = [...session.roundHistory].sort(
     (a, b) => (b.humanResult?.delta || 0) - (a.humanResult?.delta || 0)
   )[0];
@@ -21,88 +22,89 @@ export function renderReviewScreen(container, session, gamificationResult, onPla
   const standingsHtml = standings
     .map((p, i) => `
       <div class="player-row ${p.uid === session.humanUid ? "is-me" : ""}">
-        <div>
-          <strong>#${i + 1} ${escapeHtml(p.displayName)}</strong>
-          ${p.uid === session.humanUid ? '<span class="badge" style="margin-left:6px;">คุณ</span>' : ""}
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:34px;height:34px;">${AVATAR_SVG[p.avatarKey] || AVATAR_SVG.analyst}</div>
+          <div>
+            <strong>#${i + 1} ${esc(p.displayName)}</strong>
+            ${p.uid === session.humanUid ? '<span class="badge" style="margin-left:6px;">คุณ</span>' : ""}
+          </div>
         </div>
-        <span class="badge emerald">${p.score} แต้ม</span>
+        <span class="badge amber">🪙 ${p.chips} ชิป</span>
       </div>
     `)
     .join("");
 
   const badgesHtml = gamificationResult.newlyUnlockedBadges.length
     ? gamificationResult.newlyUnlockedBadges
-        .map((b) => `<span class="badge amber">🏅 ${escapeHtml(b.thaiName)} (${escapeHtml(b.name)})</span>`)
+        .map((b) => `<span class="badge amber">🏅 ${esc(b.thaiName)}</span>`)
         .join(" ")
-    : `<span style="color:var(--text-muted);font-size:0.9rem;">ปลดล็อกเหรียญตราแล้วทั้งหมด ${gamificationResult.newProfile.badges.length} เหรียญ</span>`;
+    : `<span style="color:var(--text-muted);font-size:0.88rem;">สะสมเหรียญตราแล้ว ${gamificationResult.newProfile.badges.length} เหรียญ</span>`;
 
   const mistakesHtml = mistakes.length
     ? mistakes
         .map((r) => {
           const hr = r.humanResult;
-          const useRT = Boolean(r.reTargetedByMission?.[hr.mission.id]);
-          const expText = useRT ? hr.mission.reTargetExplanation : hr.mission.explanation;
-          const removedList = r.removedByMission?.[hr.mission.id] || [];
+          const expText = r.useReTarget ? r.mission.reTargetExplanation : r.mission.explanation;
           return `
             <div class="mistake-card">
-              <div><strong>รอบที่ ${r.roundNum}: ${escapeHtml(hr.mission.title)}</strong> (${escapeHtml(hr.mission.topicLabel)})</div>
-              <div style="margin-top:6px;font-size:0.92rem;">
-                คำตอบที่คุณป้อน: <span style="color:var(--accent-crimson);font-weight:600;">${escapeHtml(hr.probInput)}</span>
-                → ค่าที่ถูกต้อง: <span style="color:var(--accent-emerald);font-weight:600;">${hr.expectedStats.nE}/${hr.expectedStats.nS} = ${hr.expectedStats.fraction} (${hr.expectedStats.decimal})</span>
+              <div><strong>รอบที่ ${r.roundNum}: ${esc(r.mission.title)}</strong> (${esc(r.mission.topicLabel)})</div>
+              <div style="margin-top:6px;font-size:0.9rem;">
+                คุณเลือก: <span style="color:#fb7185;font-weight:700;">${esc(hr.probInput)}</span>
+                → คำตอบจริง: <span style="color:#34d399;font-weight:700;">${hr.expectedStats.nE}/${hr.expectedStats.nS} = ${hr.expectedStats.fraction} (${hr.expectedStats.percent}%)</span>
               </div>
-              ${removedList.length ? `<div style="font-size:0.84rem;color:var(--accent-amber);margin-top:4px;">หมายเหตุ: รอบนี้มีการ์ดแทรกแซงตัดสมาชิกออกจากกอง ${removedList.length} ชิ้น ทำให้ n(S) เหลือ ${hr.expectedStats.nS}</div>` : ""}
-              <div style="margin-top:6px;font-size:0.88rem;color:var(--text-muted);">${escapeHtml(expText)}</div>
+              ${r.removedIds.length ? `<div style="font-size:0.82rem;color:#fde047;margin-top:4px;">หมายเหตุ: รอบนี้มีการ์ด Shift ตัดไพ่ออก ${r.removedIds.length} ใบ เหลือ n(S) = ${hr.expectedStats.nS}</div>` : ""}
+              <div style="margin-top:6px;font-size:0.86rem;color:var(--text-muted);">${esc(expText)}</div>
             </div>
           `;
         })
         .join("")
-    : `<div class="panel" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.4);margin-top:10px;">
-         ยอดเยี่ยมมาก! คุณคำนวณค่าความน่าจะเป็น P(E) ได้ถูกต้องทุกรอบที่ส่งคำตอบ
+    : `<div class="panel" style="background:rgba(16,185,129,0.14);border-color:rgba(16,185,129,0.45);margin-top:10px;">
+         🎯 ยอดเยี่ยมมาก! คุณล็อกค่าความน่าจะเป็น P(E) ได้แม่นยำทุกรอบที่ลงบุก
        </div>`;
 
   container.innerHTML = `
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
-          <span class="badge emerald">สรุปปฏิบัติการครบ 5 รอบ</span>
-          <h2 style="margin:6px 0 0;color:var(--accent-cyan);">วิเคราะห์ความน่าจะเป็นย้อนหลัง (Post-Game Review)</h2>
+          <span class="badge emerald">จบปฏิบัติการครบ 5 รอบ</span>
+          <h2 style="margin:6px 0 0;color:var(--accent-gold);">สรุปอันดับโต๊ะ & วิเคราะห์ความน่าจะเป็น</h2>
         </div>
         <div style="display:flex;gap:8px;">
-          <button id="btn-play-again" class="btn btn-primary">เล่นรอบใหม่</button>
+          <button id="btn-play-again" class="btn btn-primary">🔁 เล่นตาใหม่</button>
           <a href="./index.html" class="btn btn-outline">กลับหน้าแรก</a>
         </div>
       </div>
 
       <div class="review-grid" style="margin-top:16px;">
         <div class="panel" style="background:var(--bg-card);">
-          <h3 style="margin-top:0;">ผลงานและระดับสายลับ (Gamification)</h3>
-          <div>แรงก์ปัจจุบัน: <strong style="color:var(--accent-cyan);">${escapeHtml(gamificationResult.rankInfo.current.title)} (${escapeHtml(gamificationResult.rankInfo.current.thaiTitle)})</strong>
+          <h3 style="margin-top:0;">ระดับสายลับและแต้ม XP</h3>
+          <div>แรงก์: <strong style="color:var(--accent-cyan);">${esc(gamificationResult.rankInfo.current.title)} (${esc(gamificationResult.rankInfo.current.thaiTitle)})</strong>
             ${gamificationResult.rankUp ? '<span class="badge amber">RANK UP!</span>' : ""}
           </div>
-          <div style="margin-top:8px;font-size:0.92rem;">
-            XP ที่ได้รับรอบนี้: <strong>+${gamificationResult.totalEarnedXp} XP</strong>
-            (จากการแข่งขัน +${gamificationResult.compXp} | จากความแม่นยำ P(E) +${gamificationResult.accuracyXp})
+          <div style="margin-top:8px;font-size:0.9rem;">
+            XP ที่ได้: <strong>+${gamificationResult.totalEarnedXp} XP</strong>
+            (อันดับโต๊ะ +${gamificationResult.compXp} | แม่นยำ P(E) +${gamificationResult.accuracyXp})
           </div>
           <div class="xp-bar"><div class="xp-bar-fill" style="width:${gamificationResult.rankInfo.progressPct}%;"></div></div>
           <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">
-            XP สะสมรวม ${gamificationResult.newProfile.xpTotal} XP
+            รวม ${gamificationResult.newProfile.xpTotal} XP
             ${gamificationResult.rankInfo.next ? `(อีก ${gamificationResult.rankInfo.next.minXp - gamificationResult.newProfile.xpTotal} XP สู่ ${gamificationResult.rankInfo.next.title})` : "(ระดับสูงสุดแล้ว!)"}
           </div>
           <div style="margin-top:12px;">${badgesHtml}</div>
         </div>
 
         <div class="panel" style="background:var(--bg-card);">
-          <h3 style="margin-top:0;">ตัวชี้วัดทักษะและอันดับห้อง</h3>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-            <span class="badge emerald">ความแม่นยำ P(E): ${gamificationResult.matchAccuracyPct}%</span>
-            ${bestRound ? `<span class="badge amber">รอบคุ้มค่าสุด: รอบ ${bestRound.roundNum} (+${bestRound.humanResult.delta} แต้ม)</span>` : ""}
+          <h3 style="margin-top:0;">สรุปชิปบนโต๊ะ</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="badge emerald">แม่นยำ P(E): ${gamificationResult.matchAccuracyPct}%</span>
+            ${bestRound ? `<span class="badge amber">ตารวยสุด: รอบ ${bestRound.roundNum} (${bestRound.humanResult.delta >= 0 ? "+" : ""}${bestRound.humanResult.delta} ชิป)</span>` : ""}
           </div>
           ${standingsHtml}
         </div>
       </div>
 
       <div style="margin-top:18px;">
-        <h3 style="margin-bottom:4px;">เฉลยและทบทวนเฉพาะรอบที่คำนวณคลาดเคลื่อน</h3>
+        <h3 style="margin-bottom:4px;">ทบทวนเฉพาะรอบที่ล็อกค่า P(E) คลาดเคลื่อน</h3>
         ${mistakesHtml}
       </div>
     </div>

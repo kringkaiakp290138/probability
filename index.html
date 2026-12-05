@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AGENT 0–1 | ปฏิบัติการสายลับความน่าจะเป็น ม.3</title>
+  <title>AGENT 0–1 v2 | ปฏิบัติการสายลับความน่าจะเป็น SNAP &amp; BLUFF</title>
   <link rel="stylesheet" href="./css/theme.css">
 </head>
 <body>
   <div class="container">
     <header class="hero-header">
       <div>
-        <span class="badge">Game-Based Learning • คณิตศาสตร์ ม.3 เทอม 2</span>
+        <span class="badge amber">v2 SNAP &amp; BLUFF EDITION • คณิตศาสตร์ ม.3 เทอม 2</span>
         <h1 class="brand-title">AGENT 0–1: ปฏิบัติการสายลับความน่าจะเป็น</h1>
-        <p class="brand-subtitle">บอร์ดเกมการ์ดออนไลน์วางแผนชิงไหวพริบ คำนวณค่า P(E) และจับโกหกคู่แข่ง</p>
+        <p class="brand-subtitle">อ่านโอกาสในกอง • กดเกทับ SNAP x2 • จับโกหกคู่แข่ง • ล็อก P(E) ปล่อยท่าไม้ตาย 3D</p>
       </div>
       <div class="profile-pill" id="profile-summary">
         <div>
@@ -24,51 +24,51 @@
     </header>
 
     <main class="grid-3">
-      <!-- Card 1: Solo / Duel / Team vs Bot -->
-      <section class="panel">
-        <span class="badge emerald">เล่นได้ทันที</span>
-        <h2 style="margin:10px 0 6px;">ซ้อมปฏิบัติการกับบอท AI</h2>
+      <!-- Card 1: Play vs AI Bots -->
+      <section class="panel" style="border-color:rgba(34,211,238,0.45);">
+        <span class="badge emerald">⚡ เล่นได้ทันที</span>
+        <h2 style="margin:10px 0 6px;">เข้าโต๊ะดวลกับบอท AI</h2>
         <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0;">
-          ฝึกคำนวณ n(S), n(E), P(E) และบลัฟกับบอทอัจฉริยะ 3 ระดับ รองรับทั้งโหมดเดี่ยว คู่ และทีม 2v2
+          ชิงชิป 5 รอบสุดเดือด! เล่นการ์ดป่วนโต๊ะ กดเกทับ x2 อ่านใจบอทและลุ้นเปิดไพ่/ทอยลูกเต๋า 3D
         </p>
 
         <form id="form-bot-play">
           <div class="form-group">
-            <label for="bot-player-name">ชื่อสายลับ (ชื่อเล่น)</label>
+            <label for="bot-player-name">โค้ดเนมสายลับ (ชื่อเล่น)</label>
             <input id="bot-player-name" class="input" required placeholder="เช่น ต้นกล้า" value="สายลับ 01">
           </div>
           <div class="form-group">
-            <label for="bot-mode">รูปแบบการเล่น</label>
+            <label for="bot-mode">โหมดโต๊ะเกม</label>
             <select id="bot-mode" class="select">
-              <option value="bot">เดี่ยว vs บอท 2 ตัว (Solo)</option>
-              <option value="duel">ดวลตัวต่อตัว 1v1 (Duel)</option>
-              <option value="team">ทีม 2v2 (มีคู่หู Scanner-AI)</option>
+              <option value="bot">เดี่ยว vs บอท 2 คน (โต๊ะ 3 ที่นั่ง)</option>
+              <option value="duel">ดวลเดือดตัวต่อตัว 1v1 (Duel)</option>
+              <option value="team">ทีม 2v2 (มีคู่หู Echo-2 ช่วยสแกน)</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="bot-level">ระดับความฉลาดของบอท</label>
+            <label for="bot-level">สไตล์คู่แข่ง AI</label>
             <select id="bot-level" class="select">
-              <option value="rookie">มือใหม่ (ฝึกคำนวณพื้นฐาน)</option>
-              <option value="analyst" selected>นักวิเคราะห์ (คำนวณ P(E) แม่นยำ)</option>
-              <option value="bluffer">จอมบลัฟ (เน้นวางกับดักชิงไหวพริบ)</option>
+              <option value="rookie">Rookie-7 (มือใหม่ — ฝึกอ่านโอกาส)</option>
+              <option value="analyst" selected>Cipher-9 (นักวิเคราะห์ — คำนวณเป๊ะ)</option>
+              <option value="bluffer">Mirage-X (จอมบลัฟ — ชอบเกทับลวง)</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">เริ่มปฏิบัติการทันที →</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;">เข้าสู่โต๊ะเกมทันที →</button>
         </form>
       </section>
 
-      <!-- Card 2: Join Online Room -->
+      <!-- Card 2: Online Room -->
       <section class="panel">
         <span class="badge">ออนไลน์ผ่าน Firebase</span>
         <h2 style="margin:10px 0 6px;">เข้าร่วมห้องเรียนออนไลน์</h2>
         <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0;">
-          กรอกรหัสห้อง 6 หลักจากครูผู้สอนเพื่อแข่งขันกับเพื่อนต่างเครื่องแบบเรียลไทม์
+          กรอกรหัสห้อง 6 หลักจากครูผู้สอนเพื่อเชื่อมโปรไฟล์และแข่งขันร่วมห้องเรียน
         </p>
 
         <form id="form-join-room">
           <div class="form-group">
             <label for="join-room-code">รหัสห้อง 6 หลัก</label>
-            <input id="join-room-code" class="input" maxlength="8" required placeholder="เช่น AKP742" style="text-transform:uppercase;letter-spacing:2px;font-weight:600;">
+            <input id="join-room-code" class="input" maxlength="8" required placeholder="เช่น AKP742" style="text-transform:uppercase;letter-spacing:2px;font-weight:700;">
           </div>
           <div class="form-group">
             <label for="join-student-code">รหัสนักเรียน / เลขที่</label>
@@ -89,17 +89,26 @@
           <span class="badge crimson">สำหรับครูผู้สอน</span>
           <h2 style="margin:10px 0 6px;">แดชบอร์ดควบคุมห้องเรียน</h2>
           <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0;">
-            สร้างรหัสห้องพร้อม QR Code เลือกชุดภารกิจความน่าจะเป็น 24 ภารกิจ ติดตามความแม่นยำสดของทั้งห้อง และส่งออกคะแนนเป็นไฟล์ CSV
+            สร้างรหัสห้อง + QR Code เลือกชุดภารกิจ 24 ข้อ มอนิเตอร์ความแม่นยำสด และส่งออกไฟล์ CSV
           </p>
-          <ul style="color:var(--text-muted);font-size:0.88rem;padding-left:18px;line-height:1.6;">
-            <li>ครอบคลุมปริภูมิตัวอย่าง, ลูกเต๋าคู่, หยิบไม่ใส่คืน และเหตุการณ์ซ้อน</li>
-            <li>มิเตอร์ความแม่นยำสด + ปุ่มพักเกมอธิบายกลางคาบ</li>
-            <li>รองรับโหมดทดลองใช้งานทันทีแม้ยังไม่ได้ใส่ Firebase Key</li>
+          <ul style="color:var(--text-muted);font-size:0.86rem;padding-left:18px;line-height:1.65;">
+            <li>ปุ่มล็อกโอกาสไว 4 ตัวเลือก ลดความเครียดแบบข้อสอบ</li>
+            <li>อนิเมชัน 3D ลูกเต๋า เหรียญ ไพ่ + เสียงเอฟเฟกต์เปิดปิดได้</li>
+            <li>รองรับการทดลองใช้งานหน้าจอครูได้ทันที (Local Demo)</li>
           </ul>
         </div>
         <a href="./teacher.html" class="btn btn-outline" style="width:100%;margin-top:12px;">เปิดหน้าจอ Teacher Dashboard →</a>
       </section>
     </main>
+
+    <!-- Visual Showcase of the 6 Spy Cards -->
+    <section class="panel" style="margin-top:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h3 style="margin:0;color:var(--accent-gold);">🃏 รู้จักการ์ดสายลับทั้ง 6 ใบก่อนลงโต๊ะ</h3>
+        <span style="font-size:0.84rem;color:var(--text-muted);">ทุกใบเปลี่ยนความน่าจะเป็นและจิตวิทยาบนโต๊ะได้ทันที</span>
+      </div>
+      <div class="showcase-strip" id="card-showcase"></div>
+    </section>
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -107,6 +116,8 @@
   <script type="module">
     import { isFirebaseConfigured } from "./js/config/firebase-init.js";
     import { loadLocalProfile, getRankForXp } from "./js/engine/gamification.js";
+    import { GADGET_CATALOG } from "./js/engine/game-loop.js";
+    import { CARD_SVG } from "./js/ui/svg-assets.js";
     import { signInStudentAnonymous } from "./js/services/auth-service.js";
     import { joinOnlineRoom } from "./js/services/rtdb-sync.js";
 
@@ -120,6 +131,18 @@
     document.getElementById("prof-stats").textContent = `${profile.xpTotal} XP • แม่นยำ ${acc}% • ${profile.badges.length} เหรียญ`;
     document.getElementById("prof-rank").textContent = rankInfo.current.title;
 
+    // Render 6 spy card previews
+    const showcase = document.getElementById("card-showcase");
+    showcase.innerHTML = Object.values(GADGET_CATALOG)
+      .map((c) => `
+        <div class="mini-preview-card">
+          ${CARD_SVG[c.id] || ""}
+          <div style="font-weight:700;font-size:0.86rem;margin-top:4px;">${c.name}</div>
+          <div style="font-size:0.74rem;color:var(--accent-cyan);">${c.tag}</div>
+        </div>
+      `)
+      .join("");
+
     const params = new URLSearchParams(window.location.search);
     if (params.get("room")) {
       document.getElementById("join-room-code").value = params.get("room").toUpperCase();
@@ -128,7 +151,7 @@
     const noteEl = document.getElementById("online-status-note");
     noteEl.textContent = isFirebaseConfigured()
       ? "สถานะระบบออนไลน์: พร้อมเชื่อมต่อ Firebase Realtime Database"
-      : "สถานะระบบออนไลน์: ยังไม่ได้ตั้งค่า Firebase Config (เล่นโหมดซ้อมกับบอทได้ทันที)";
+      : "สถานะระบบออนไลน์: ยังไม่ได้ตั้งค่า Firebase Config (เล่นโหมดดวลบอทได้ทันที)";
 
     document.getElementById("form-bot-play").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -148,7 +171,7 @@
         const toast = document.getElementById("toast");
         toast.textContent = "กรุณาใส่ Firebase Config ใน js/config/firebase-init.js ก่อนเข้าห้องออนไลน์ หรือทดลองเล่นกับบอทก่อนครับ";
         toast.classList.remove("hidden");
-        setTimeout(() => toast.classList.add("hidden"), 4000);
+        setTimeout(() => toast.classList.add("hidden"), 3800);
         return;
       }
 
@@ -160,7 +183,7 @@
         const toast = document.getElementById("toast");
         toast.textContent = err.message;
         toast.classList.remove("hidden");
-        setTimeout(() => toast.classList.add("hidden"), 4000);
+        setTimeout(() => toast.classList.add("hidden"), 3800);
       }
     });
   </script>

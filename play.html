@@ -3,103 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>กระดานปฏิบัติการ | AGENT 0–1</title>
+  <title>โต๊ะปฏิบัติการ | AGENT 0–1 SNAP &amp; BLUFF</title>
   <link rel="stylesheet" href="./css/theme.css">
   <link rel="stylesheet" href="./css/game-board.css">
 </head>
-<body>
-  <div class="game-shell" id="game-shell">
+<body class="table-mode">
+  <div class="arena-shell" id="arena-shell">
     <!-- Top HUD -->
-    <header class="top-hud">
-      <div class="hud-group">
-        <a href="./index.html" class="btn btn-outline" style="padding:6px 12px;font-size:0.86rem;">← ออก</a>
-        <span class="badge" id="hud-round">รอบ 1 / 5</span>
-        <span class="badge amber" id="hud-phase">กำลังโหลด...</span>
+    <header class="arena-hud">
+      <div class="hud-cluster">
+        <a href="./index.html" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;">← ออก</a>
+        <span class="badge" id="hud-round-label">รอบ 1/5</span>
+        <div class="round-pips" id="hud-round-pips"></div>
       </div>
-      <div class="hud-group">
-        <div class="timer-wrap">
-          <div class="timer-bar"><div class="timer-fill" id="hud-timer-fill" style="width:100%;"></div></div>
-          <span id="hud-timer-text" style="font-size:0.88rem;min-width:44px;text-align:right;">—</span>
-        </div>
-        <span class="badge emerald" id="hud-score">0 แต้ม</span>
-        <button id="btn-advance-phase" class="btn btn-primary" style="padding:7px 14px;font-size:0.88rem;">เฟสถัดไป →</button>
+      <div class="hud-cluster">
+        <span class="chip-counter">🪙 <span id="hud-chips">12 ชิป</span></span>
+        <button type="button" id="btn-toggle-sfx" class="btn btn-outline" style="padding:6px 12px;font-size:0.84rem;">🔊 เสียงเกม</button>
       </div>
     </header>
 
-    <!-- Main Board (hidden when finished) -->
-    <main class="board-layout" id="board-layout">
-      <section class="board-main">
-        <!-- Mobile A/B tabs -->
-        <div class="mobile-mission-tabs">
-          <button type="button" id="tab-mission-a" class="btn btn-primary">ภารกิจ A</button>
-          <button type="button" id="tab-mission-b" class="btn btn-outline">ภารกิจ B</button>
+    <!-- Active Game Arena (hidden on finished) -->
+    <div id="active-arena" style="display:flex;flex-direction:column;gap:10px;flex:1;">
+      <!-- Rival Seats with Live Banter -->
+      <section class="rivals-arc" id="rivals-arc"></section>
+
+      <!-- Felt Poker/Spy Table Center -->
+      <main class="felt-table" id="felt-table">
+        <div class="table-top-strip">
+          <div class="pot-badge" id="pot-badge">🪙 เดิมพันรอบนี้: 2 ชิป</div>
+          <button type="button" class="snap-btn" id="btn-snap">⚡ เกทับ x2 (SNAP!)</button>
         </div>
 
-        <div class="missions-grid" id="missions-grid"></div>
-      </section>
+        <section class="vault-stage" id="vault-stage"></section>
 
-      <aside class="board-sidebar">
-        <div class="panel" style="padding:14px;">
-          <h3 style="margin:0 0 10px;font-size:1rem;">สถานะสายลับในห้อง</h3>
-          <div id="players-list"></div>
-        </div>
-
-        <div class="panel hidden" id="team-signal-panel" style="padding:14px;">
-          <h3 style="margin:0 0 8px;font-size:1rem;color:var(--accent-cyan);">สัญญาณด่วนทีม Alpha</h3>
-          <div class="signal-grid">
-            <button type="button" class="btn btn-outline" style="padding:7px;font-size:0.8rem;" data-signal="แนะนำบุกภารกิจ A">แนะนำบุก A</button>
-            <button type="button" class="btn btn-outline" style="padding:7px;font-size:0.8rem;" data-signal="แนะนำบุกภารกิจ B">แนะนำบุก B</button>
-            <button type="button" class="btn btn-outline" style="padding:7px;font-size:0.8rem;" data-signal="สงสัยคู่แข่งบลัฟ!">สงสัยบลัฟ!</button>
-            <button type="button" class="btn btn-outline" style="padding:7px;font-size:0.8rem;" data-signal="P(E) ต่ำ ถอยตั้งหลักก่อน">ถอยตั้งหลัก</button>
+        <!-- Team Quick Signal Bar (2v2 mode only) -->
+        <div class="team-dock hidden" id="team-dock">
+          <div id="team-dock-msg" style="font-size:0.84rem;color:#fde047;"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:0.78rem;" data-sig="โอกาสสูง ลุยเกทับเลย!">ลุยเกทับ!</button>
+            <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:0.78rem;" data-sig="ระวัง! คู่แข่งน่าจะบลัฟ">ระวังบลัฟ!</button>
+            <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:0.78rem;" data-sig="P(E) ต่ำ หมอบเก็บชิปดีกว่า">หมอบก่อน</button>
           </div>
-          <div class="signal-log" id="team-signal-log"></div>
         </div>
-      </aside>
-    </main>
 
-    <!-- Bottom Hand Dock -->
-    <section class="hand-dock" id="hand-dock">
-      <div class="hand-header">
-        <div>
-          <strong>การ์ดอุปกรณ์สายลับในมือ</strong>
-          <span id="hand-hint" style="margin-left:10px;font-size:0.86rem;color:var(--text-muted);"></span>
+        <div class="table-ticker" id="table-ticker"></div>
+
+        <!-- 3 Big Tactile Action Buttons -->
+        <div class="action-bar">
+          <button type="button" id="btn-action-raid" class="btn btn-primary action-btn-lg">⚔️ ลุยเจาะระบบ (RAID)</button>
+          <button type="button" id="btn-action-expose" class="btn btn-crimson action-btn-lg">🚨 จับโกหก!</button>
+          <button type="button" id="btn-action-fold" class="btn btn-outline action-btn-lg">🛡️ หมอบ &amp; จั่วไพ่ (-1 ชิป)</button>
         </div>
-        <button id="btn-open-odds-quick" class="btn btn-amber hidden" style="padding:7px 14px;font-size:0.88rem;">เปิดแผงล็อกค่า P(E)</button>
-      </div>
-      <div class="hand-cards" id="hand-cards"></div>
-    </section>
+      </main>
 
-    <!-- Post-Game Review Container -->
+      <!-- Bottom Illustrated Spy Card Hand -->
+      <section class="hand-zone">
+        <div id="hand-status-hint" style="font-size:0.84rem;color:#cbd5e1;text-align:center;"></div>
+        <div class="hand-fan" id="hand-fan"></div>
+      </section>
+    </div>
+
+    <!-- Post-Game Debrief -->
     <section id="review-container" class="hidden"></section>
   </div>
 
-  <!-- Odds Lock Modal -->
-  <div id="odds-modal" class="modal-backdrop hidden">
-    <div class="modal-card" id="odds-modal-body"></div>
+  <!-- Sample Space Inspector / Shift Burn Overlay -->
+  <div id="ss-overlay" class="overlay-backdrop hidden">
+    <div class="overlay-panel" id="ss-overlay-body"></div>
   </div>
 
-  <!-- Resolution Modal -->
-  <div id="resolution-modal" class="modal-backdrop hidden">
-    <div class="modal-card" id="resolution-body"></div>
+  <!-- Quick-Lock Ultimate & Bluff Target Overlay -->
+  <div id="quicklock-overlay" class="overlay-backdrop hidden">
+    <div class="overlay-panel" id="quicklock-body"></div>
   </div>
 
-  <!-- Decoy Bluff Modal -->
-  <div id="decoy-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <h3 style="margin-top:0;color:var(--accent-amber);">วางการ์ดกับดัก (Decoy) เพื่อบลัฟคู่แข่ง</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);">เลือกข้อความลวงที่จะประกาศบนกระดานกลาง (หากไม่ถูกจับและภารกิจผ่านรับ +2 แต้ม)</p>
-      <div class="form-group">
-        <select id="decoy-claim-select" class="select">
-          <option value="สแกนเจอรหัสเป้าหมายแล้ว มั่นใจรอบนี้!">สแกนเจอรหัสเป้าหมายแล้ว มั่นใจรอบนี้!</option>
-          <option value="คำนวณ P(E) แล้วสูงมาก เตรียมบุกเต็มกำลัง">คำนวณ P(E) แล้วสูงมาก เตรียมบุกเต็มกำลัง</option>
-          <option value="วางอุปกรณ์ป้องกันระบบเรียบร้อย">วางอุปกรณ์ป้องกันระบบเรียบร้อย</option>
-        </select>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button id="btn-decoy-cancel" class="btn btn-outline">ยกเลิก</button>
-        <button id="btn-decoy-confirm" class="btn btn-amber">วางการ์ดคว่ำ</button>
-      </div>
-    </div>
+  <!-- 3D Showdown Overlay -->
+  <div id="showdown-overlay" class="overlay-backdrop hidden">
+    <div class="overlay-panel" id="showdown-body"></div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -108,9 +88,10 @@
     import { GameSession } from "./js/engine/game-loop.js";
     import { loadLocalProfile, evaluateMatchGamification } from "./js/engine/gamification.js";
     import { loadMissions, saveMatchAndProfile } from "./js/services/firestore-repo.js";
-    import { renderTopHud, renderMissionsAndSampleSpace, renderOpponentsAndSignals, renderPlayerHand, renderResolutionOverlay } from "./js/ui/board-renderer.js";
-    import { openOddsModal } from "./js/ui/odds-modal.js";
+    import { renderHud, renderRivals, renderTableVault, renderHandFan, openSampleSpaceOverlay, showShowdown3D } from "./js/ui/board-renderer.js";
+    import { openQuickLockModal, openBluffPickerModal } from "./js/ui/odds-modal.js";
     import { renderReviewScreen } from "./js/ui/review-screen.js";
+    import { sfx } from "./js/ui/sfx-engine.js";
 
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode") || "bot";
@@ -120,38 +101,40 @@
     const roomCode = params.get("room") || "BOT_SOLO";
 
     let session = null;
-    let activeMobileTab = 0;
-    let selectedGadget = null;
-    let oddsModalOpenedForRound = 0;
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__playToast);
-      window.__playToast = setTimeout(() => el.classList.add("hidden"), 3200);
+      window.__playToast = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function shakeTable() {
+      const shell = document.getElementById("arena-shell");
+      shell.classList.remove("screen-shake");
+      void shell.offsetWidth;
+      shell.classList.add("screen-shake");
     }
 
     function renderAll() {
       if (!session) return;
-      renderTopHud(session);
+      renderHud(session);
 
-      if (session.phase === "finished") {
-        document.getElementById("board-layout").classList.add("hidden");
-        document.getElementById("hand-dock").classList.add("hidden");
+      if (session.stage === "finished") {
+        document.getElementById("active-arena").classList.add("hidden");
         const reviewEl = document.getElementById("review-container");
         reviewEl.classList.remove("hidden");
 
         const existing = loadLocalProfile();
         const gamif = evaluateMatchGamification(session.getHuman(), session.roundHistory, session.getStandings(), existing);
 
-        // Save to Firestore if configured
         saveMatchAndProfile({
           uid: session.humanUid,
           roomCode,
           mode,
           matchSummary: {
-            score: session.getHuman().score,
+            score: session.getHuman().chips,
             accuracyPct: gamif.matchAccuracyPct,
             placement: gamif.placement
           },
@@ -162,116 +145,85 @@
         return;
       }
 
-      const quickOddsBtn = document.getElementById("btn-open-odds-quick");
-      quickOddsBtn.classList.toggle("hidden", session.phase !== "odds_lock");
-
-      renderMissionsAndSampleSpace(session, {
-        activeMobileTab,
-        activeGadget: selectedGadget,
-        onChipClick: (missionId, itemId) => {
-          if (selectedGadget !== "shift") return;
-          const res = session.playHumanTacticalGadget({ gadgetId: "shift", missionId, itemId });
-          selectedGadget = null;
-          showToast(res.message);
+      renderRivals(session);
+      renderTableVault(session, {
+        onInspectSampleSpace: (shiftPickMode) => {
+          sfx.click();
+          openSampleSpaceOverlay(session, { shiftPickMode });
         },
-        onReTargetMission: (gadgetId, missionId) => {
-          const res = session.playHumanTacticalGadget({ gadgetId, missionId });
-          selectedGadget = null;
-          showToast(res.message);
-        }
-      });
-
-      renderOpponentsAndSignals(session, (signalText) => {
-        session.sendTeamSignal(session.getHuman().displayName, signalText);
-      });
-
-      renderPlayerHand(session, selectedGadget, handleGadgetSelect);
-
-      if (session.phase === "odds_lock" && oddsModalOpenedForRound !== session.currentRound) {
-        oddsModalOpenedForRound = session.currentRound;
-        openOddsModal(session, handleOddsSubmit);
-      }
-    }
-
-    function handleGadgetSelect(gadgetId) {
-      if (session.phase !== "tactical") {
-        if (gadgetId === "expose" || gadgetId === "calc_shield") {
-          showToast("การ์ดนี้ใช้ได้อัตโนมัติในหน้าต่างล็อกเรดาร์ (เฟส Odds Lock)");
-        } else {
-          showToast("การ์ดอุปกรณ์ปฏิบัติการลับใช้ได้ในเฟส 'ปฏิบัติการลับและบลัฟ'");
-        }
-        return;
-      }
-      if (session.roundState.humanTacticalUsed) {
-        showToast("รอบนี้ใช้การ์ดอุปกรณ์ไปแล้ว 1 ใบ");
-        return;
-      }
-      if (gadgetId === "decoy") {
-        document.getElementById("decoy-modal").classList.remove("hidden");
-        return;
-      }
-      selectedGadget = selectedGadget === gadgetId ? null : gadgetId;
-      if (selectedGadget === "shift") {
-        showToast("คลิกเลือกการ์ด 1 ใบในตารางปริภูมิตัวอย่าง (ที่แทรกแซงได้) เพื่อตัดออก");
-      } else if (selectedGadget === "re_target") {
-        showToast("กดปุ่ม 'ปรับเงื่อนไข E' บนการ์ดภารกิจที่ต้องการเปลี่ยนเงื่อนไข");
-      } else if (selectedGadget === "scan") {
-        showToast("กดปุ่ม 'สแกนข้อมูล' บนการ์ดภารกิจที่ต้องการไฮไลต์สมาชิก E");
-      }
-      renderAll();
-    }
-
-    function handleOddsSubmit(payload) {
-      const roundRecord = session.submitHumanOddsLock(payload);
-      if (roundRecord) {
-        renderResolutionOverlay(
-          roundRecord,
-          session.currentRound >= session.roundTotal,
-          () => {
-            selectedGadget = null;
-            session.startNextRound();
+        onSnapClick: () => {
+          const res = session.triggerHumanSnap();
+          if (res.ok) {
+            sfx.snapSlam();
+            shakeTable();
+            showToast(`⚡ SNAP x2! เดิมพันพุ่งเป็น ${res.stake} ชิป!`);
           }
-        );
+        },
+        onTeamSignal: (sigText) => {
+          sfx.click();
+          session.sendTeamSignal(session.getHuman().displayName, sigText);
+        }
+      });
+      renderHandFan(session, handleCardPlay);
+    }
+
+    function handleCardPlay(gadgetId) {
+      const res = session.playHumanCard(gadgetId);
+      if (res.needsShiftPick) {
+        sfx.click();
+        openSampleSpaceOverlay(session, {
+          shiftPickMode: true,
+          onBurnItem: (itemId) => {
+            const burnRes = session.playHumanCard("shift", { itemId });
+            if (burnRes.ok) {
+              sfx.cardPlay();
+              showToast(burnRes.message);
+            }
+          }
+        });
+        return;
+      }
+      if (res.ok) {
+        sfx.cardPlay();
+        showToast(res.message);
+      } else {
+        showToast(res.message);
       }
     }
 
-    document.getElementById("btn-decoy-cancel").onclick = () => {
-      document.getElementById("decoy-modal").classList.add("hidden");
-    };
-    document.getElementById("btn-decoy-confirm").onclick = () => {
-      const claim = document.getElementById("decoy-claim-select").value;
-      document.getElementById("decoy-modal").classList.add("hidden");
-      const res = session.playHumanTacticalGadget({ gadgetId: "decoy", bluffClaim: claim });
-      showToast(res.message);
+    function triggerResolution(payload) {
+      const record = session.resolveHumanDecision(payload);
+      if (!record) return;
+      showShowdown3D(record, session.currentRound >= session.roundTotal, () => {
+        session.startNextRound();
+      });
+    }
+
+    document.getElementById("btn-action-raid").onclick = () => {
+      if (!session || session.stage !== "table") return;
+      sfx.click();
+      openQuickLockModal(session, ({ probInput, selectedChoiceIsCorrect }) => {
+        triggerResolution({ decision: "raid", probInput, selectedChoiceIsCorrect });
+      });
     };
 
-    document.getElementById("btn-advance-phase").onclick = () => {
-      if (!session) return;
-      if (session.phase === "odds_lock") {
-        openOddsModal(session, handleOddsSubmit);
-      } else {
-        selectedGadget = null;
-        session.advancePhase();
-      }
+    document.getElementById("btn-action-expose").onclick = () => {
+      if (!session || session.stage !== "table") return;
+      sfx.click();
+      openBluffPickerModal(session, (targetUid) => {
+        triggerResolution({ decision: "expose", exposeTargetUid: targetUid });
+      });
     };
 
-    document.getElementById("btn-open-odds-quick").onclick = () => {
-      openOddsModal(session, handleOddsSubmit);
+    document.getElementById("btn-action-fold").onclick = () => {
+      if (!session || session.stage !== "table") return;
+      sfx.chipClink();
+      triggerResolution({ decision: "fold" });
     };
 
-    const tabA = document.getElementById("tab-mission-a");
-    const tabB = document.getElementById("tab-mission-b");
-    tabA.onclick = () => {
-      activeMobileTab = 0;
-      tabA.className = "btn btn-primary";
-      tabB.className = "btn btn-outline";
-      renderAll();
-    };
-    tabB.onclick = () => {
-      activeMobileTab = 1;
-      tabB.className = "btn btn-primary";
-      tabA.className = "btn btn-outline";
-      renderAll();
+    document.getElementById("btn-toggle-sfx").onclick = () => {
+      sfx.toggleMute();
+      renderHud(session || { currentRound: 1, roundTotal: 5, getHuman: () => null });
     };
 
     async function bootstrap() {
@@ -283,12 +235,20 @@
           humanName,
           studentCode,
           missions,
-          onStateChange: () => renderAll()
+          onStateChange: () => renderAll(),
+          onEvent: (evtType, detail) => {
+            if (evtType === "bot_snap") {
+              sfx.snapSlam();
+              shakeTable();
+              showToast(`⚡ ${detail.bot.displayName} เกทับ SNAP x2! เดิมพันเป็น ${detail.stake} ชิป!`);
+            } else if (evtType === "bot_shift") {
+              sfx.cardPlay();
+            }
+          }
         });
         session.startNextRound();
       } catch (err) {
         showToast(err.message);
-        document.getElementById("missions-grid").innerHTML = `<div class="panel">${err.message}</div>`;
       }
     }
 
