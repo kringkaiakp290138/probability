@@ -7,13 +7,13 @@
  * 3. นำค่า firebaseConfig จาก Project Settings > Your apps (Web App) มาแทนที่ด้านล่าง
  */
 export const FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://PASTE_YOUR_PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "PASTE_YOUR_PROJECT",
-  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyAyG-3ot60r7gu3k3-l0vZBcw8p27fZl7M",
+  authDomain: "probability-6d855.firebaseapp.com",
+  databaseURL: "https://probability-6d855-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "probability-6d855",
+  storageBucket: "probability-6d855.firebasestorage.app",
+  messagingSenderId: "649840852598",
+  appId: "1:649840852598:web:c440ff7e1fcf34376fa957"
 };
 
 let cachedServices = null;
