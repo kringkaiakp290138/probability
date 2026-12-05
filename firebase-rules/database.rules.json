@@ -1,0 +1,43 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomCode": {
+        ".read": "auth != null",
+        "meta": {
+          ".write": "auth != null && (!data.exists() || data.child('teacherUid').val() === auth.uid)"
+        },
+        "phase": {
+          ".write": "auth != null && root.child('rooms').child($roomCode).child('meta/teacherUid').val() === auth.uid"
+        },
+        "board": {
+          ".write": "auth != null && (root.child('rooms').child($roomCode).child('meta/teacherUid').val() === auth.uid || root.child('rooms').child($roomCode).child('players').child(auth.uid).exists())"
+        },
+        "players": {
+          "$uid": {
+            ".write": "auth != null && (auth.uid === $uid || root.child('rooms').child($roomCode).child('meta/teacherUid').val() === auth.uid)"
+          }
+        },
+        "publicActions": {
+          "$roundKey": {
+            "$uid": {
+              ".write": "auth != null && (auth.uid === $uid || root.child('rooms').child($roomCode).child('meta/teacherUid').val() === auth.uid)"
+            }
+          }
+        },
+        "teamSignals": {
+          "$teamId": {
+            ".write": "auth != null && root.child('rooms').child($roomCode).child('players').child(auth.uid).child('teamId').val() === $teamId"
+          }
+        }
+      }
+    },
+    "roomSecrets": {
+      "$roomCode": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || root.child('rooms').child($roomCode).child('meta/teacherUid').val() === auth.uid)",
+          ".write": "auth != null && (auth.uid === $uid || root.child('rooms').child($roomCode).child('meta/teacherUid').val() === auth.uid)"
+        }
+      }
+    }
+  }
+}
